@@ -1,0 +1,586 @@
+{
+  "row": {
+    "run": "b4_E-3.1_A-1003",
+    "case": "A-1003",
+    "report_id": "RPT-0009",
+    "status": "passed",
+    "attempts": 2,
+    "first_draft_failed_checks": "names_ids_match",
+    "final_failed_checks": "-",
+    "seconds": 121.7,
+    "matched_expected": true,
+    "fields": {
+      "flagged_count": "ok",
+      "totals": "ok",
+      "customer_name": "ok",
+      "account_number": "ok",
+      "device_ids": "ok",
+      "first_suspicious_time": "ok",
+      "last_suspicious_time": "ok",
+      "no_forbidden_ids": "ok"
+    },
+    "info": {
+      "first_event_time": "not stated",
+      "last_event_time": "stated",
+      "claims": 30
+    },
+    "error": ""
+  },
+  "result": {
+    "status": "passed",
+    "report_id": "RPT-0009",
+    "alert_id": "A-1003",
+    "attempts": [
+      {
+        "attempt_no": 1,
+        "result": "retry",
+        "errors": [
+          {
+            "check": "names_ids_match",
+            "claim_id": "C1",
+            "message": "C1: event type 'account_takeover' does not match its sources (A-1003: None)."
+          }
+        ],
+        "failed_checks": [
+          "names_ids_match"
+        ],
+        "checks_passed": 10,
+        "checks_failed": 1,
+        "duration_seconds": 73.859,
+        "prompt_version": "v3",
+        "tamper_note": null
+      },
+      {
+        "attempt_no": 2,
+        "result": "passed",
+        "errors": [],
+        "failed_checks": [],
+        "checks_passed": 11,
+        "checks_failed": 0,
+        "duration_seconds": 47.094,
+        "prompt_version": "fix-v1",
+        "tamper_note": null
+      }
+    ],
+    "final_report": {
+      "alert_id": "A-1003",
+      "report_type": "full",
+      "template_version": "v1",
+      "sections": [
+        {
+          "section_id": "case_summary",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "text": "Alert A-1003 has alert_type account_takeover.",
+              "type": "identity",
+              "value": {
+                "field": "alert_type",
+                "value": "account_takeover"
+              },
+              "source_ids": [
+                "A-1003"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "text": "Customer Rohan Mehta with ID CUS-0003 holds savings account number 999900314520.",
+              "type": "identity",
+              "value": {
+                "field": "account_number",
+                "value": "999900314520"
+              },
+              "source_ids": [
+                "CUS-0003"
+              ]
+            },
+            {
+              "claim_id": "C3",
+              "text": "There are 3 flagged debit transactions associated with alert A-1003.",
+              "type": "count",
+              "value": 3,
+              "source_ids": [
+                "TXN-0305",
+                "TXN-0306",
+                "TXN-0307"
+              ],
+              "scope": {
+                "table": "transactions",
+                "flagged_by_alert": 1,
+                "direction": "debit",
+                "currency": "INR",
+                "from": "2026-11-27T02:41:00",
+                "to": "2026-11-27T03:12:00"
+              }
+            },
+            {
+              "claim_id": "C4",
+              "text": "The total amount of flagged debit transactions is 240000.0 INR.",
+              "type": "amount",
+              "value": {
+                "amount": 240000.0,
+                "currency": "INR"
+              },
+              "source_ids": [
+                "TXN-0305",
+                "TXN-0306",
+                "TXN-0307"
+              ],
+              "scope": {
+                "table": "transactions",
+                "flagged_by_alert": 1,
+                "direction": "debit",
+                "currency": "INR",
+                "from": "2026-11-27T02:41:00",
+                "to": "2026-11-27T03:12:00"
+              }
+            }
+          ]
+        },
+        {
+          "section_id": "customer_profile_kyc",
+          "claims": [
+            {
+              "claim_id": "C5",
+              "text": "The customer's full name is Rohan Mehta.",
+              "type": "identity",
+              "value": {
+                "field": "full_name",
+                "value": "Rohan Mehta"
+              },
+              "source_ids": [
+                "CUS-0003"
+              ]
+            },
+            {
+              "claim_id": "C6",
+              "text": "The customer's date of birth is 1988-01-21.",
+              "type": "identity",
+              "value": {
+                "field": "date_of_birth",
+                "value": "1988-01-21"
+              },
+              "source_ids": [
+                "CUS-0003"
+              ]
+            },
+            {
+              "claim_id": "C7",
+              "text": "The savings account was opened on 2014-05-10.",
+              "type": "identity",
+              "value": {
+                "field": "account_opened_on",
+                "value": "2014-05-10"
+              },
+              "source_ids": [
+                "CUS-0003"
+              ]
+            },
+            {
+              "claim_id": "C8",
+              "text": "The KYC status is verified and was last updated on 2025-08-20.",
+              "type": "identity",
+              "value": {
+                "field": "kyc_status",
+                "value": "verified"
+              },
+              "source_ids": [
+                "KYC-0003"
+              ]
+            },
+            {
+              "claim_id": "C9",
+              "text": "The ID document type is PAN and the risk category is low.",
+              "type": "identity",
+              "value": {
+                "field": "risk_category",
+                "value": "low"
+              },
+              "source_ids": [
+                "KYC-0003"
+              ]
+            }
+          ]
+        },
+        {
+          "section_id": "transaction_timeline",
+          "claims": [
+            {
+              "claim_id": "C10",
+              "text": "At 2026-11-27T01:58:00, a failed login attempt occurred from web device DEV-0302 in Jaipur, India.",
+              "type": "event",
+              "value": {
+                "event_type": "login",
+                "time": "2026-11-27T01:58:00"
+              },
+              "source_ids": [
+                "LOG-0302"
+              ],
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C11",
+              "text": "At 2026-11-27T02:03:00, a password reset was successfully executed from device DEV-0302 in Jaipur, India.",
+              "type": "event",
+              "value": {
+                "event_type": "password_reset",
+                "time": "2026-11-27T02:03:00"
+              },
+              "source_ids": [
+                "LOG-0303"
+              ],
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C12",
+              "text": "At 2026-11-27T02:10:00, the registered email address was changed from device DEV-0302 in Jaipur, India.",
+              "type": "event",
+              "value": {
+                "event_type": "email_change",
+                "time": "2026-11-27T02:10:00"
+              },
+              "source_ids": [
+                "LOG-0304"
+              ],
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C13",
+              "text": "At 2026-11-27T02:20:00, a login with the new password succeeded from device DEV-0302 in Jaipur, India.",
+              "type": "event",
+              "value": {
+                "event_type": "login",
+                "time": "2026-11-27T02:20:00"
+              },
+              "source_ids": [
+                "LOG-0305"
+              ],
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C14",
+              "text": "At 2026-11-27T02:30:00, new payee Sunrise Impex was added from device DEV-0302 in Jaipur, India.",
+              "type": "event",
+              "value": {
+                "event_type": "beneficiary_added",
+                "time": "2026-11-27T02:30:00"
+              },
+              "source_ids": [
+                "LOG-0306"
+              ],
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C15",
+              "text": "At 2026-11-27T02:35:00, new payee Bluewave Trading was added from device DEV-0302 in Jaipur, India.",
+              "type": "event",
+              "value": {
+                "event_type": "beneficiary_added",
+                "time": "2026-11-27T02:35:00"
+              },
+              "source_ids": [
+                "LOG-0307"
+              ],
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C16",
+              "text": "At 2026-11-27T02:41:00, a flagged NEFT debit of 95000.0 INR was transferred to Sunrise Impex.",
+              "type": "amount",
+              "value": {
+                "amount": 95000.0,
+                "currency": "INR"
+              },
+              "source_ids": [
+                "TXN-0305"
+              ],
+              "scope": {
+                "table": "transactions",
+                "flagged_by_alert": 1,
+                "direction": "debit",
+                "currency": "INR",
+                "channel": "NEFT",
+                "from": "2026-11-27T02:41:00",
+                "to": "2026-11-27T02:41:00"
+              },
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C17",
+              "text": "At 2026-11-27T02:58:00, a flagged NEFT debit of 85000.0 INR was transferred to Sunrise Impex.",
+              "type": "amount",
+              "value": {
+                "amount": 85000.0,
+                "currency": "INR"
+              },
+              "source_ids": [
+                "TXN-0306"
+              ],
+              "scope": {
+                "table": "transactions",
+                "flagged_by_alert": 1,
+                "direction": "debit",
+                "currency": "INR",
+                "channel": "NEFT",
+                "from": "2026-11-27T02:58:00",
+                "to": "2026-11-27T02:58:00"
+              },
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C18",
+              "text": "At 2026-11-27T03:12:00, a flagged NEFT debit of 60000.0 INR was transferred to Bluewave Trading.",
+              "type": "amount",
+              "value": {
+                "amount": 60000.0,
+                "currency": "INR"
+              },
+              "source_ids": [
+                "TXN-0307"
+              ],
+              "scope": {
+                "table": "transactions",
+                "flagged_by_alert": 1,
+                "direction": "debit",
+                "currency": "INR",
+                "channel": "NEFT",
+                "from": "2026-11-27T03:12:00",
+                "to": "2026-11-27T03:12:00"
+              },
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C19",
+              "text": "The total of flagged debits in the timeline is 240000.0 INR.",
+              "type": "amount",
+              "value": {
+                "amount": 240000.0,
+                "currency": "INR"
+              },
+              "source_ids": [
+                "TXN-0305",
+                "TXN-0306",
+                "TXN-0307"
+              ],
+              "scope": {
+                "table": "transactions",
+                "flagged_by_alert": 1,
+                "direction": "debit",
+                "currency": "INR",
+                "from": "2026-11-27T02:41:00",
+                "to": "2026-11-27T03:12:00"
+              }
+            }
+          ]
+        },
+        {
+          "section_id": "device_ip_location",
+          "claims": [
+            {
+              "claim_id": "C20",
+              "text": "Device DEV-0301 (android) logged in from IP 203.0.113.31 in Bengaluru, India on 2026-11-26T19:00:00.",
+              "type": "identity",
+              "value": {
+                "field": "device_id",
+                "value": "DEV-0301"
+              },
+              "source_ids": [
+                "LOG-0301"
+              ]
+            },
+            {
+              "claim_id": "C21",
+              "text": "Device DEV-0302 (web) operated from IP 198.51.100.140 in Jaipur, India.",
+              "type": "identity",
+              "value": {
+                "field": "device_id",
+                "value": "DEV-0302"
+              },
+              "source_ids": [
+                "LOG-0302",
+                "LOG-0303",
+                "LOG-0304",
+                "LOG-0305",
+                "LOG-0306",
+                "LOG-0307"
+              ]
+            },
+            {
+              "claim_id": "C22",
+              "text": "There was 1 failed login attempt from device DEV-0302 in Jaipur, India.",
+              "type": "count",
+              "value": 1,
+              "source_ids": [
+                "LOG-0302"
+              ],
+              "scope": {
+                "table": "devices_logs",
+                "event_type": "login",
+                "outcome": "fail",
+                "from": "2026-11-27T01:58:00",
+                "to": "2026-11-27T01:58:00"
+              }
+            },
+            {
+              "claim_id": "C23",
+              "text": "Flagged debits TXN-0305, TXN-0306, and TXN-0307 are all linked to login log ID LOG-0305.",
+              "type": "identity",
+              "value": {
+                "field": "matching_log_id",
+                "value": "LOG-0305"
+              },
+              "source_ids": [
+                "TXN-0305",
+                "TXN-0306",
+                "TXN-0307"
+              ]
+            }
+          ]
+        },
+        {
+          "section_id": "aml_flags_earlier_alerts",
+          "claims": [
+            {
+              "claim_id": "C24",
+              "text": "The customer has a PEP flag of 0 and a sanctions hit of 0.",
+              "type": "identity",
+              "value": {
+                "field": "pep_flag",
+                "value": "0"
+              },
+              "source_ids": [
+                "KYC-0003"
+              ]
+            },
+            {
+              "claim_id": "C25",
+              "text": "AML risk category is low and AML notes record that earlier alert A-0901 was closed as genuine.",
+              "type": "identity",
+              "value": {
+                "field": "aml_notes",
+                "value": "Earlier alert A-0901 closed as genuine."
+              },
+              "source_ids": [
+                "KYC-0003"
+              ]
+            },
+            {
+              "claim_id": "C26",
+              "text": "There is 1 earlier alert A-0901 of type unusual_transfer raised on 2026-06-12T11:40:00 for customer CUS-0003.",
+              "type": "count",
+              "value": 1,
+              "source_ids": [
+                "A-0901"
+              ],
+              "scope": {
+                "table": "alerts",
+                "customer_id": "CUS-0003",
+                "before": "2026-11-27T03:20:00"
+              }
+            }
+          ]
+        },
+        {
+          "section_id": "findings_risk_rating",
+          "claims": [
+            {
+              "claim_id": "C27",
+              "text": "A failed login attempt occurred from web device DEV-0302 in Jaipur, India at 2026-11-27T01:58:00.",
+              "type": "event",
+              "value": {
+                "event_type": "login",
+                "time": "2026-11-27T01:58:00"
+              },
+              "source_ids": [
+                "LOG-0302"
+              ]
+            },
+            {
+              "claim_id": "C28",
+              "text": "A password reset and registered email change were executed from device DEV-0302 in Jaipur, India at 2026-11-27T02:03:00 and 2026-11-27T02:10:00.",
+              "type": "time",
+              "value": "2026-11-27T02:03:00",
+              "source_ids": [
+                "LOG-0303",
+                "LOG-0304"
+              ],
+              "guidance_ids": [
+                "GL-03"
+              ]
+            },
+            {
+              "claim_id": "C29",
+              "text": "Two new payees Sunrise Impex and Bluewave Trading were added from device DEV-0302 at 2026-11-27T02:30:00 and 2026-11-27T02:35:00.",
+              "type": "time",
+              "value": "2026-11-27T02:30:00",
+              "source_ids": [
+                "LOG-0306",
+                "LOG-0307"
+              ],
+              "guidance_ids": [
+                "GL-03"
+              ]
+            },
+            {
+              "claim_id": "C30",
+              "text": "Three flagged NEFT debits totaling 240000.0 INR were completed to the new payees between 2026-11-27T02:41:00 and 2026-11-27T03:12:00.",
+              "type": "amount",
+              "value": {
+                "amount": 240000.0,
+                "currency": "INR"
+              },
+              "source_ids": [
+                "TXN-0305",
+                "TXN-0306",
+                "TXN-0307"
+              ],
+              "scope": {
+                "table": "transactions",
+                "flagged_by_alert": 1,
+                "direction": "debit",
+                "currency": "INR",
+                "from": "2026-11-27T02:41:00",
+                "to": "2026-11-27T03:12:00"
+              },
+              "guidance_ids": [
+                "GL-03"
+              ]
+            }
+          ]
+        }
+      ],
+      "suggestions": {
+        "risk_rating": "high",
+        "recommended_action": "Restrict or freeze the account, pending review",
+        "reason": "A password reset and email change occurred from a new web device in Jaipur following a failed login attempt, after which new payees were added and 240000.0 INR was transferred.",
+        "based_on_claim_ids": [
+          "C27",
+          "C28",
+          "C29",
+          "C30"
+        ]
+      }
+    },
+    "errors": [],
+    "failed_checks": [],
+    "run_dir": "C:\\Users\\banty\\OneDrive\\Desktop\\fraud-report-generator\\runs\\A-1003\\20261202-102814"
+  }
+}

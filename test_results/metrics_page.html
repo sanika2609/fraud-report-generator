@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metrics</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav class="topbar">
+    <span class="brand">Fraud Report Generator <small>PoC - dummy data only</small></span>
+    
+      <a href="/">Alerts</a>
+      <a href="/metrics">Metrics</a>
+      <span class="who">Demo Compliance Head (Compliance head)</span>
+      <a href="/logout">Log out</a>
+    
+  </nav>
+
+  <main>
+    
+      
+    
+    
+<h1>Metrics</h1>
+<p class="hint">Calculated only from the saved loop runs, reports and analyst feedback. Where a number cannot be
+calculated, it says "no data yet" - nothing is estimated.
+Reports checked: 11.</p>
+
+<div class="metric-grid">
+  <section class="card metric">
+    <h2>First-time failure rate</h2>
+    <p class="big">73% <small>(8 of 11)</small></p>
+    <p class="explain">Share of reports whose first draft failed at least one check and had to be sent back to the
+    model. Lower is better.</p>
+  </section>
+
+  <section class="card metric">
+    <h2>Average tries per report</h2>
+    <p class="big">1.73</p>
+    <p class="explain">How many attempts (draft + fixes) a report needed on average. 1 means every report passed
+    first time; the maximum is 3.</p>
+  </section>
+
+  <section class="card metric">
+    <h2>Needs manual attention</h2>
+    <p class="big">0% <small>(0 of 11)</small></p>
+    <p class="explain">Reports where errors were still found after 3 tries, so a person had to check them by hand.</p>
+  </section>
+
+  <section class="card metric">
+    <h2>Time from Generate to draft ready</h2>
+    
+    <p class="big">8.0 s <small>average</small></p>
+    <p>Fastest 3.0 s, slowest 10.0 s
+       (11 reports)</p>
+    
+    <p class="explain">How long the analyst waits after clicking Generate until the checked draft is ready
+    (all tries included).</p>
+  </section>
+
+  <section class="card metric">
+    <h2>Analyst edit rate</h2>
+    <p class="big">9% <small>(1 of 11)</small></p>
+    <p class="explain">Share of reports where the analyst changed at least one section. Rejections are not counted
+    as edits.</p>
+  </section>
+
+  <section class="card metric">
+    <h2>Approved vs rejected</h2>
+    
+    <table class="grid small">
+      
+      <tr><td>Approved / filed</td><td class="num">1</td><td><span class="bar"><span style="width: 11.11111111111111%"></span></span></td></tr>
+      <tr><td>Rejected</td><td class="num">1</td><td><span class="bar"><span style="width: 11.11111111111111%"></span></span></td></tr>
+      <tr><td>Waiting for a decision</td><td class="num">9</td><td><span class="bar"><span style="width: 100.0%"></span></span></td></tr>
+    </table>
+    
+    <p class="explain">What analysts decided about the drafts that reached them.</p>
+  </section>
+</div>
+
+<div class="metric-grid two">
+  <section class="card">
+    <h2>Which checks fail most</h2>
+    
+    <table class="grid small">
+      <tr><th>Check</th><th class="num">Attempts failed</th><th></th></tr>
+      
+      
+      <tr><td><code>numbers_match</code></td><td class="num">8</td><td><span class="bar"><span style="width: 100.0%"></span></span></td></tr>
+      
+      <tr><td><code>format</code></td><td class="num">0</td><td><span class="bar"><span style="width: 0.0%"></span></span></td></tr>
+      
+      <tr><td><code>source_exists</code></td><td class="num">0</td><td><span class="bar"><span style="width: 0.0%"></span></span></td></tr>
+      
+      <tr><td><code>dates_times_match</code></td><td class="num">0</td><td><span class="bar"><span style="width: 0.0%"></span></span></td></tr>
+      
+      <tr><td><code>timeline_order</code></td><td class="num">0</td><td><span class="bar"><span style="width: 0.0%"></span></span></td></tr>
+      
+      <tr><td><code>same_case_only</code></td><td class="num">0</td><td><span class="bar"><span style="width: 0.0%"></span></span></td></tr>
+      
+      <tr><td><code>names_ids_match</code></td><td class="num">0</td><td><span class="bar"><span style="width: 0.0%"></span></span></td></tr>
+      
+      <tr><td><code>sections_complete</code></td><td class="num">0</td><td><span class="bar"><span style="width: 0.0%"></span></span></td></tr>
+      
+      <tr><td><code>data_not_available</code></td><td class="num">0</td><td><span class="bar"><span style="width: 0.0%"></span></span></td></tr>
+      
+      <tr><td><code>guidance_use</code></td><td class="num">0</td><td><span class="bar"><span style="width: 0.0%"></span></span></td></tr>
+      
+      <tr><td><code>past_report_copy</code></td><td class="num">0</td><td><span class="bar"><span style="width: 0.0%"></span></span></td></tr>
+      
+    </table>
+    <p class="explain">Out of 19 attempts in total: in how many did each check find at
+    least one error. The top rows show what the model gets wrong most often - a hint for improving the prompt.</p>
+    
+  </section>
+
+  <section class="card">
+    <h2>Sections edited most</h2>
+    
+    <table class="grid small">
+      <tr><th>Section</th><th class="num">Edits</th><th></th></tr>
+      
+      
+      <tr><td>case_summary</td><td class="num">1</td><td><span class="bar"><span style="width: 100.0%"></span></span></td></tr>
+      
+      <tr><td>findings_risk_rating</td><td class="num">1</td><td><span class="bar"><span style="width: 100.0%"></span></span></td></tr>
+      
+    </table>
+    <p class="explain">Which report sections analysts correct most often - a hint for improving the template or
+    prompt for that section (details: <code>python app/show_feedback.py</code>).</p>
+    
+  </section>
+</div>
+
+  </main>
+  
+</body>
+</html>

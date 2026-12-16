@@ -1,0 +1,21 @@
+{
+  "alert_id": "A-1005",
+  "case_kind": "normal",
+  "what_this_tests": "A standard mule-account case with one earlier alert. Flagged rows are both credits and debits.",
+  "customer_id": "CUS-0005",
+  "customer_name": "Arjun Pillai",
+  "account_number": "999900550005",
+  "suspicious_txn_count": 7,
+  "suspicious_txn_ids": ["TXN-0502", "TXN-0503", "TXN-0504", "TXN-0505", "TXN-0506", "TXN-0507", "TXN-0508"],
+  "suspicious_totals": [
+    {"currency": "INR", "direction": "credit", "amount": 108000.00},
+    {"currency": "INR", "direction": "debit", "amount": 106500.00}
+  ],
+  "first_suspicious_txn_time": "2026-11-24T11:02:00",
+  "last_suspicious_txn_time": "2026-11-25T10:48:00",
+  "first_event_time": "2026-11-20T15:00:00",
+  "last_event_time": "2026-11-25T18:30:00",
+  "device_ids": ["DEV-0501", "DEV-0502", "DEV-0503"],
+  "earlier_alert_ids": ["A-0902"],
+  "notes": ["Credits and debits must be totalled separately, never added into one number."]
+}

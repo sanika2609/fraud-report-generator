@@ -1,0 +1,11 @@
+﻿E2E start 2026-12-02 10:23:14  model=gemini-3.6-flash  cases=7 runs=3
+b4_E-2.1_A-1002: passed                  attempts=2 first-draft-failed=[numbers_match] 99.6s matched=True 
+b4_E-2.2_A-1002: passed                  attempts=1 first-draft-failed=[-] 56.8s matched=True 
+b4_E-2.3_A-1002: passed                  attempts=2 first-draft-failed=[names_ids_match] 83.5s matched=True 
+b4_E-3.1_A-1003: passed                  attempts=2 first-draft-failed=[names_ids_match] 121.7s matched=True 
+b4_E-3.2_A-1003: passed                  attempts=2 first-draft-failed=[dates_times_match, names_ids_match] 126.7s matched=True 
+b4_E-3.3_A-1003: error                   attempts=1 first-draft-failed=[-] 183.5s matched=False The model did not answer within 180 seconds. Try again, or raise MODEL_TIMEOUT_SECONDS in 
+b4_E-4.1_A-1004: error                   attempts=1 first-draft-failed=[-] 347.9s matched=False The model did not answer within 180 seconds. Try again, or raise MODEL_TIMEOUT_SECONDS in 
+b4_E-4.2_A-1004: error                   attempts=1 first-draft-failed=[-] 169.9s matched=False Gemini had a server problem (HTTP 503). Try again in a few minutes. (Tried 3 times.)
+b4_E-4.2_A-1004_rerun-after-busy: error                   attempts=1 207.5s matched=False The model did not answer within 180 seconds. Try again, or raise MODEL_TIMEOUT_SECONDS in 
+b4_E-4.3_A-1004: error                   attempts=1 first-draft-failed=[-] 64.0s matched=False Rate limit reached (too many requests or free quota used up). Wait a minute and try again.

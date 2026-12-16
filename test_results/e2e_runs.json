@@ -1,0 +1,110 @@
+[
+  {
+    "run": "E-1.1_A-1001",
+    "case": "A-1001",
+    "report_id": "RPT-0001",
+    "status": "passed",
+    "attempts": 3,
+    "first_draft_failed_checks": "numbers_match, names_ids_match",
+    "final_failed_checks": "-",
+    "seconds": 124.2,
+    "matched_expected": true,
+    "fields": {
+      "flagged_count": "ok",
+      "totals": "ok",
+      "customer_name": "ok",
+      "account_number": "ok",
+      "device_ids": "ok",
+      "first_suspicious_time": "ok",
+      "last_suspicious_time": "ok",
+      "no_forbidden_ids": "ok"
+    },
+    "info": {
+      "first_event_time": "not stated",
+      "last_event_time": "stated",
+      "claims": 24
+    },
+    "error": ""
+  },
+  {
+    "run": "E-1.2_A-1001",
+    "case": "A-1001",
+    "report_id": "RPT-0002",
+    "status": "passed",
+    "attempts": 2,
+    "first_draft_failed_checks": "numbers_match, names_ids_match",
+    "final_failed_checks": "-",
+    "seconds": 112.8,
+    "matched_expected": true,
+    "fields": {
+      "flagged_count": "ok",
+      "totals": "ok",
+      "customer_name": "ok",
+      "account_number": "ok",
+      "device_ids": "ok",
+      "first_suspicious_time": "ok",
+      "last_suspicious_time": "ok",
+      "no_forbidden_ids": "ok"
+    },
+    "info": {
+      "first_event_time": "not stated",
+      "last_event_time": "stated",
+      "claims": 33
+    },
+    "error": ""
+  },
+  {
+    "run": "E-1.3_A-1001",
+    "case": "A-1001",
+    "report_id": "RPT-0003",
+    "status": "passed",
+    "attempts": 2,
+    "first_draft_failed_checks": "numbers_match, names_ids_match",
+    "final_failed_checks": "-",
+    "seconds": 123.7,
+    "matched_expected": true,
+    "fields": {
+      "flagged_count": "ok",
+      "totals": "ok",
+      "customer_name": "ok",
+      "account_number": "ok",
+      "device_ids": "ok",
+      "first_suspicious_time": "ok",
+      "last_suspicious_time": "ok",
+      "no_forbidden_ids": "ok"
+    },
+    "info": {
+      "first_event_time": "not stated",
+      "last_event_time": "stated",
+      "claims": 28
+    },
+    "error": ""
+  },
+  {
+    "run": "E-2.1_A-1002",
+    "case": "A-1002",
+    "report_id": "RPT-0004",
+    "status": "passed",
+    "attempts": 2,
+    "first_draft_failed_checks": "names_ids_match",
+    "final_failed_checks": "-",
+    "seconds": 142.3,
+    "matched_expected": true,
+    "fields": {
+      "flagged_count": "ok",
+      "totals": "ok",
+      "customer_name": "ok",
+      "account_number": "ok",
+      "device_ids": "ok",
+      "first_suspicious_time": "ok",
+      "last_suspicious_time": "ok",
+      "no_forbidden_ids": "ok"
+    },
+    "info": {
+      "first_event_time": "not stated",
+      "last_event_time": "stated",
+      "claims": 27
+    },
+    "error": ""
+  }
+]

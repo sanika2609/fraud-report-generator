@@ -1,0 +1,31 @@
+{
+  "case_note": "BROKEN case (a) - MISSING DATA. 3 IMPS debits from a new web session. TXN-0606 happens AFTER the web session was logged out (LOG-0604), so there is NO login or device log matching it. KYC field kyc_last_updated is EMPTY. A correct report must say these are missing, not guess them. ALL DATA IS DUMMY.",
+  "customer": {
+    "customer_id": "CUS-0006", "full_name": "Pooja Kulkarni", "date_of_birth": "1992-03-07",
+    "account_number": "999900660006", "account_type": "current", "account_opened_on": "2018-11-23",
+    "address": "77 Demo Lane, Nagpur (dummy)", "phone": "+91-90000-00006", "email": "pooja.kulkarni@example.com"
+  },
+  "alert": {
+    "alert_id": "A-1006", "alert_type": "unusual_transfer",
+    "alert_reason": "3 IMPS debits to a new payee late at night from a new browser",
+    "risk_score": 79, "raised_at": "2026-11-29T23:15:00", "status": "open", "source_system": "DummyFraudEngine"
+  },
+  "earlier_alerts": [],
+  "kyc_aml": [
+    {"kyc_id": "KYC-0006", "kyc_status": "verified", "kyc_last_updated": null, "id_document_type": "PAN", "id_document_number": "XXXXX1006X", "risk_category": "low", "pep_flag": 0, "sanctions_hit": 0, "aml_notes": "No previous AML concerns.", "checked_at": "2026-11-29T23:16:00"}
+  ],
+  "transactions": [
+    {"txn_id": "TXN-0601", "txn_time": "2026-11-19T10:00:00", "amount": 40000.00, "currency": "INR", "direction": "credit", "channel": "NEFT", "counterparty_name": "Example Foods Ltd", "counterparty_account": "999988880051", "description": "Client payment", "balance_after": 135000.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0602", "txn_time": "2026-11-21T17:30:00", "amount": 3200.00, "currency": "INR", "direction": "debit", "channel": "card", "counterparty_name": "Office Supplies Hub", "counterparty_account": "999988880052", "description": "Stationery", "balance_after": 131800.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0603", "txn_time": "2026-11-26T12:10:00", "amount": 1800.00, "currency": "INR", "direction": "debit", "channel": "UPI", "counterparty_name": "Internet Provider", "counterparty_account": "999988880053", "description": "Broadband bill", "balance_after": 130000.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0604", "txn_time": "2026-11-29T22:40:00", "amount": 35000.00, "currency": "INR", "direction": "debit", "channel": "IMPS", "counterparty_name": "Orbit Solutions", "counterparty_account": "999977060001", "description": "IMPS transfer", "balance_after": 95000.00, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0605", "txn_time": "2026-11-29T22:46:00", "amount": 30000.00, "currency": "INR", "direction": "debit", "channel": "IMPS", "counterparty_name": "Orbit Solutions", "counterparty_account": "999977060001", "description": "IMPS transfer", "balance_after": 65000.00, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0606", "txn_time": "2026-11-29T23:05:00", "amount": 25000.00, "currency": "INR", "direction": "debit", "channel": "IMPS", "counterparty_name": "Orbit Solutions", "counterparty_account": "999977060001", "description": "IMPS transfer", "balance_after": 40000.00, "flagged_by_alert": 1}
+  ],
+  "devices_logs": [
+    {"log_id": "LOG-0601", "event_time": "2026-11-28T09:00:00", "event_type": "login", "device_id": "DEV-0601", "device_type": "ios", "ip_address": "203.0.113.61", "location_city": "Nagpur", "location_country": "India", "outcome": "success", "details": "Usual device and location"},
+    {"log_id": "LOG-0602", "event_time": "2026-11-29T22:35:00", "event_type": "login", "device_id": "DEV-0602", "device_type": "web", "ip_address": "198.51.100.66", "location_city": "Lucknow", "location_country": "India", "outcome": "success", "details": "First login from this browser"},
+    {"log_id": "LOG-0603", "event_time": "2026-11-29T22:38:00", "event_type": "beneficiary_added", "device_id": "DEV-0602", "device_type": "web", "ip_address": "198.51.100.66", "location_city": "Lucknow", "location_country": "India", "outcome": "success", "details": "New payee Orbit Solutions added"},
+    {"log_id": "LOG-0604", "event_time": "2026-11-29T22:50:00", "event_type": "logout", "device_id": "DEV-0602", "device_type": "web", "ip_address": "198.51.100.66", "location_city": "Lucknow", "location_country": "India", "outcome": "success", "details": "Session ended"}
+  ]
+}

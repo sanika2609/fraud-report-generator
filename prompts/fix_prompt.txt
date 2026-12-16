@@ -1,0 +1,21 @@
+You drafted an investigation report for alert {{ALERT_ID}}. Automatic checks (plain code, not a model)
+compared every claim with the original data and found these errors:
+
+{{ERRORS}}
+
+YOUR PREVIOUS REPORT:
+{{PREVIOUS_REPORT}}
+
+WHAT TO DO:
+1. Fix ONLY the claims and parts named in the errors above. Keep every other claim exactly as it was,
+   with the same claim_id.
+2. Fix each error using ONLY the data provided in the original instructions below. Never guess or change
+   a value just to make a check pass.
+3. If the correct value is missing from the data, write "data not available" and cite the record that
+   has the gap. If a claim cannot be made true from the data, remove that claim (and remove its claim_id
+   from suggestions.based_on_claim_ids) instead of guessing.
+4. Return the COMPLETE corrected report as JSON only, in exactly the same format as before.
+
+The original instructions, rules and data follow. They still apply in full.
+==================================================================================================
+{{ORIGINAL_PROMPT}}

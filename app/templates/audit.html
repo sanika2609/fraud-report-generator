@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Audit log{% endblock %}
+{% block content %}
+{# Step 8A: the audit log page. Admin only (the server refuses other roles). Read-only. #}
+<h1>Audit log</h1>
+<p class="hint">Who did what, and when. Newest first; showing {{ rows | length }} of {{ total }} entries.
+Nothing here can be changed from the app.</p>
+<table class="grid small">
+  <thead><tr><th>#</th><th>When</th><th>Who</th><th>Action</th><th>Target</th><th>Details</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr><td>{{ r.audit_id }}</td><td>{{ r.created_at }}</td><td>{{ r.username }}</td><td>{{ r.action }}</td>
+        <td>{{ r.target }}</td><td>{{ r.details }}</td></tr>
+  {% else %}
+    <tr><td colspan="6" class="muted">No entries yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

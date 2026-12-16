@@ -1,0 +1,11 @@
+# Outside Python libraries this project needs.
+# Install with:  .\.venv\Scripts\python -m pip install -r requirements.txt
+pytest==8.3.4         # runs the automatic tests
+python-dotenv==1.0.1  # reads settings (like the API key) from the .env file
+requests==2.34.2      # sends web requests (used to call Gemini); updated in Step 8 to match newer helper libraries
+Flask==3.0.3          # the web app (also brings Jinja2 templates and werkzeug password hashing)
+reportlab==4.2.5      # builds PDF files (report export)
+python-docx==1.1.2    # builds Word .docx files (report export)
+pypdf==5.1.0          # reads PDFs back - used ONLY by the tests
+chromadb==0.6.3       # local vector database for guidelines and past reports (Step 9)
+posthog==5.4.0        # helper used by chromadb; this version matches chromadb 0.6.3 (telemetry is switched OFF)

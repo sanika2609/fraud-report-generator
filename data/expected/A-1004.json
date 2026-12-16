@@ -1,0 +1,23 @@
+{
+  "alert_id": "A-1004",
+  "case_kind": "normal",
+  "what_this_tests": "A standard card-not-present case. Everything should pass.",
+  "customer_id": "CUS-0004",
+  "customer_name": "Meera Iyer",
+  "account_number": "999900440004",
+  "suspicious_txn_count": 5,
+  "suspicious_txn_ids": ["TXN-0404", "TXN-0405", "TXN-0406", "TXN-0407", "TXN-0408"],
+  "suspicious_totals": [
+    {"currency": "INR", "direction": "debit", "amount": 22495.00}
+  ],
+  "first_suspicious_txn_time": "2026-11-30T01:12:00",
+  "last_suspicious_txn_time": "2026-11-30T01:24:00",
+  "first_event_time": "2026-11-16T09:30:00",
+  "last_event_time": "2026-11-30T09:40:00",
+  "device_ids": ["DEV-0401", "DEV-0402"],
+  "earlier_alert_ids": [],
+  "notes": [
+    "LOG-0403 is a DECLINED attempt of 9,999. It is not a transaction and must not be added to the total.",
+    "TXN-0409 (coffee, 350) is the customer's own normal payment after the fraud. It is not suspicious."
+  ]
+}

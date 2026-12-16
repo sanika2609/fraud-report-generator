@@ -1,0 +1,31 @@
+== raw loop_runs, one line per report ==
+RPT-0001 ('A-1001', 'draft') ['retry', 'retry', 'passed']
+RPT-0002 ('A-1001', 'draft') ['retry', 'passed']
+RPT-0003 ('A-1001', 'draft') ['retry', 'passed']
+RPT-0004 ('A-1002', 'draft') ['retry', 'passed']
+RPT-0006 ('A-1002', 'draft') ['retry', 'passed']
+RPT-0007 ('A-1002', 'draft') ['passed']
+RPT-0008 ('A-1002', 'draft') ['retry', 'passed']
+RPT-0009 ('A-1003', 'draft') ['retry', 'passed']
+RPT-0010 ('A-1003', 'draft') ['retry', 'passed']
+RPT-0011 ('A-1003', 'error') ['model_error']
+RPT-0012 ('A-1004', 'error') ['model_error']
+RPT-0013 ('A-1004', 'error') ['model_error']
+RPT-0014 ('A-1004', 'error') ['model_error']
+RPT-0015 ('A-1004', 'error') ['model_error']
+RPT-0016 ('A-1005', 'error') ['model_error']
+RPT-0017 ('A-1005', 'error') ['model_error']
+
+== hand count ==
+reports with a model error (left out): 7
+reports checked: 9
+first attempt failed: 8 of 9 = 89%
+total attempts: 18  average: 2.0
+needs manual attention: 0
+
+== metrics.py (what the Metrics page shows) ==
+reports_checked 9 model_error_reports 7
+first_time_failure {'count': 8, 'of': 9, 'rate': 0.8888888888888888}
+tries average 2.0 total 18 manual {'count': 0, 'of': 9, 'rate': 0.0}
+check_failures [('names_ids_match', 8), ('numbers_match', 4), ('dates_times_match', 1)]
+time_to_draft {'average': 109.8, 'fastest': 56.0, 'slowest': 143.0, 'reports': 9}

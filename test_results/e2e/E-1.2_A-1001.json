@@ -1,0 +1,659 @@
+{
+  "row": {
+    "run": "E-1.2_A-1001",
+    "case": "A-1001",
+    "report_id": "RPT-0002",
+    "status": "passed",
+    "attempts": 2,
+    "first_draft_failed_checks": "numbers_match, names_ids_match",
+    "final_failed_checks": "-",
+    "seconds": 112.8,
+    "matched_expected": true,
+    "fields": {
+      "flagged_count": "ok",
+      "totals": "ok",
+      "customer_name": "ok",
+      "account_number": "ok",
+      "device_ids": "ok",
+      "first_suspicious_time": "ok",
+      "last_suspicious_time": "ok",
+      "no_forbidden_ids": "ok"
+    },
+    "info": {
+      "first_event_time": "not stated",
+      "last_event_time": "stated",
+      "claims": 33
+    },
+    "error": ""
+  },
+  "result": {
+    "status": "passed",
+    "report_id": "RPT-0002",
+    "alert_id": "A-1001",
+    "attempts": [
+      {
+        "attempt_no": 1,
+        "result": "retry",
+        "errors": [
+          {
+            "check": "numbers_match",
+            "claim_id": "C30",
+            "message": "C30: source_ids include LOG-0101, which the scope {\"table\": \"devices_logs\", \"event_type\": \"login\", \"outcome\": \"fail\", \"from\": \"2026-11-28T08:52:00\", \"to\": \"2026-11-28T08:53:00\"} does not cover."
+          },
+          {
+            "check": "names_ids_match",
+            "claim_id": "C1",
+            "message": "C1: event type 'alert_raised' does not match its sources (A-1001: None)."
+          }
+        ],
+        "failed_checks": [
+          "numbers_match",
+          "names_ids_match"
+        ],
+        "checks_passed": 9,
+        "checks_failed": 2,
+        "duration_seconds": 69.25,
+        "prompt_version": "v3",
+        "tamper_note": null
+      },
+      {
+        "attempt_no": 2,
+        "result": "passed",
+        "errors": [],
+        "failed_checks": [],
+        "checks_passed": 11,
+        "checks_failed": 0,
+        "duration_seconds": 42.375,
+        "prompt_version": "fix-v1",
+        "tamper_note": null
+      }
+    ],
+    "final_report": {
+      "alert_id": "A-1001",
+      "report_type": "full",
+      "template_version": "v1",
+      "sections": [
+        {
+          "section_id": "case_summary",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "text": "Alert A-1001 of type stolen_phone was raised at 2026-11-28T09:50:00 for reason 4 UPI debits in 19 minutes right after a UPI PIN reset, from a new location.",
+              "type": "identity",
+              "value": {
+                "field": "alert_type",
+                "value": "stolen_phone"
+              },
+              "source_ids": [
+                "A-1001"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "text": "The alert is associated with customer Asha Verma (ID CUS-0001) and savings account 999900110001.",
+              "type": "identity",
+              "value": {
+                "field": "customer_id",
+                "value": "CUS-0001"
+              },
+              "source_ids": [
+                "A-1001",
+                "CUS-0001"
+              ]
+            },
+            {
+              "claim_id": "C3",
+              "text": "The alert flagged 4 transactions.",
+              "type": "count",
+              "value": 4,
+              "source_ids": [
+                "TXN-0105",
+                "TXN-0106",
+                "TXN-0107",
+                "TXN-0108"
+              ],
+              "scope": {
+                "table": "transactions",
+                "flagged_by_alert": 1,
+                "from": "2026-11-28T09:25:00",
+                "to": "2026-11-28T09:44:00"
+              }
+            },
+            {
+              "claim_id": "C4",
+              "text": "The total amount of flagged debit transactions is INR 49499.0.",
+              "type": "amount",
+              "value": {
+                "amount": 49499.0,
+                "currency": "INR"
+              },
+              "source_ids": [
+                "TXN-0105",
+                "TXN-0106",
+                "TXN-0107",
+                "TXN-0108"
+              ],
+              "scope": {
+                "table": "transactions",
+                "flagged_by_alert": 1,
+                "direction": "debit",
+                "currency": "INR",
+                "from": "2026-11-28T09:25:00",
+                "to": "2026-11-28T09:44:00"
+              }
+            },
+            {
+              "claim_id": "C5",
+              "text": "The time window of the flagged transactions is from 2026-11-28T09:25:00 to 2026-11-28T09:44:00.",
+              "type": "time",
+              "value": "2026-11-28T09:25:00",
+              "source_ids": [
+                "TXN-0105",
+                "TXN-0108"
+              ]
+            }
+          ]
+        },
+        {
+          "section_id": "customer_profile_kyc",
+          "claims": [
+            {
+              "claim_id": "C6",
+              "text": "Customer full name is Asha Verma.",
+              "type": "identity",
+              "value": {
+                "field": "full_name",
+                "value": "Asha Verma"
+              },
+              "source_ids": [
+                "CUS-0001"
+              ]
+            },
+            {
+              "claim_id": "C7",
+              "text": "Customer date of birth is 1990-04-12.",
+              "type": "identity",
+              "value": {
+                "field": "date_of_birth",
+                "value": "1990-04-12"
+              },
+              "source_ids": [
+                "CUS-0001"
+              ]
+            },
+            {
+              "claim_id": "C8",
+              "text": "Account type is savings and was opened on 2016-07-01.",
+              "type": "identity",
+              "value": {
+                "field": "account_type",
+                "value": "savings"
+              },
+              "source_ids": [
+                "CUS-0001"
+              ]
+            },
+            {
+              "claim_id": "C9",
+              "text": "KYC status is verified and was last updated on 2025-03-15.",
+              "type": "identity",
+              "value": {
+                "field": "kyc_status",
+                "value": "verified"
+              },
+              "source_ids": [
+                "KYC-0001"
+              ]
+            },
+            {
+              "claim_id": "C10",
+              "text": "ID document type is PAN.",
+              "type": "identity",
+              "value": {
+                "field": "id_document_type",
+                "value": "PAN"
+              },
+              "source_ids": [
+                "KYC-0001"
+              ]
+            },
+            {
+              "claim_id": "C11",
+              "text": "Customer risk category is low.",
+              "type": "identity",
+              "value": {
+                "field": "risk_category",
+                "value": "low"
+              },
+              "source_ids": [
+                "KYC-0001"
+              ]
+            }
+          ]
+        },
+        {
+          "section_id": "transaction_timeline",
+          "claims": [
+            {
+              "claim_id": "C12",
+              "text": "At 2026-11-28T08:52:00, a failed login attempt occurred on device DEV-0101 in Mumbai.",
+              "type": "event",
+              "value": {
+                "event_type": "login",
+                "time": "2026-11-28T08:52:00"
+              },
+              "source_ids": [
+                "LOG-0102"
+              ],
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C13",
+              "text": "At 2026-11-28T08:53:00, a second failed login attempt occurred on device DEV-0101 in Mumbai.",
+              "type": "event",
+              "value": {
+                "event_type": "login",
+                "time": "2026-11-28T08:53:00"
+              },
+              "source_ids": [
+                "LOG-0103"
+              ],
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C14",
+              "text": "At 2026-11-28T09:05:00, a successful upi_pin_reset occurred on device DEV-0101 in Mumbai.",
+              "type": "event",
+              "value": {
+                "event_type": "upi_pin_reset",
+                "time": "2026-11-28T09:05:00"
+              },
+              "source_ids": [
+                "LOG-0104"
+              ],
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C15",
+              "text": "At 2026-11-28T09:08:00, a successful login via OTP fallback occurred on device DEV-0101 in Mumbai.",
+              "type": "event",
+              "value": {
+                "event_type": "login",
+                "time": "2026-11-28T09:08:00"
+              },
+              "source_ids": [
+                "LOG-0105"
+              ],
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C16",
+              "text": "At 2026-11-28T09:20:00, beneficiary Kiran Traders was added on device DEV-0101 in Mumbai.",
+              "type": "event",
+              "value": {
+                "event_type": "beneficiary_added",
+                "time": "2026-11-28T09:20:00"
+              },
+              "source_ids": [
+                "LOG-0106"
+              ],
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C17",
+              "text": "At 2026-11-28T09:25:00, a flagged UPI debit of INR 20000.0 was paid to Kiran Traders.",
+              "type": "amount",
+              "value": {
+                "amount": 20000.0,
+                "currency": "INR"
+              },
+              "source_ids": [
+                "TXN-0105"
+              ],
+              "scope": {
+                "table": "transactions",
+                "flagged_by_alert": 1,
+                "direction": "debit",
+                "currency": "INR",
+                "channel": "UPI",
+                "from": "2026-11-28T09:25:00",
+                "to": "2026-11-28T09:25:00"
+              },
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C18",
+              "text": "At 2026-11-28T09:31:00, a flagged UPI debit of INR 15000.0 was paid to Kiran Traders.",
+              "type": "amount",
+              "value": {
+                "amount": 15000.0,
+                "currency": "INR"
+              },
+              "source_ids": [
+                "TXN-0106"
+              ],
+              "scope": {
+                "table": "transactions",
+                "flagged_by_alert": 1,
+                "direction": "debit",
+                "currency": "INR",
+                "channel": "UPI",
+                "from": "2026-11-28T09:31:00",
+                "to": "2026-11-28T09:31:00"
+              },
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C19",
+              "text": "At 2026-11-28T09:38:00, a flagged UPI debit of INR 9999.0 was paid to QuickPay Wallet Topup.",
+              "type": "amount",
+              "value": {
+                "amount": 9999.0,
+                "currency": "INR"
+              },
+              "source_ids": [
+                "TXN-0107"
+              ],
+              "scope": {
+                "table": "transactions",
+                "flagged_by_alert": 1,
+                "direction": "debit",
+                "currency": "INR",
+                "channel": "UPI",
+                "from": "2026-11-28T09:38:00",
+                "to": "2026-11-28T09:38:00"
+              },
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C20",
+              "text": "At 2026-11-28T09:44:00, a flagged UPI debit of INR 4500.0 was paid to QuickPay Wallet Topup.",
+              "type": "amount",
+              "value": {
+                "amount": 4500.0,
+                "currency": "INR"
+              },
+              "source_ids": [
+                "TXN-0108"
+              ],
+              "scope": {
+                "table": "transactions",
+                "flagged_by_alert": 1,
+                "direction": "debit",
+                "currency": "INR",
+                "channel": "UPI",
+                "from": "2026-11-28T09:44:00",
+                "to": "2026-11-28T09:44:00"
+              },
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C21",
+              "text": "At 2026-11-28T10:30:00, a customer_report event was logged recording that the customer reported their phone stolen from device DEV-0102 in Pune.",
+              "type": "event",
+              "value": {
+                "event_type": "customer_report",
+                "time": "2026-11-28T10:30:00"
+              },
+              "source_ids": [
+                "LOG-0107"
+              ],
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C22",
+              "text": "Total flagged debit transactions equal INR 49499.0 across 4 transactions.",
+              "type": "amount",
+              "value": {
+                "amount": 49499.0,
+                "currency": "INR"
+              },
+              "source_ids": [
+                "TXN-0105",
+                "TXN-0106",
+                "TXN-0107",
+                "TXN-0108"
+              ],
+              "scope": {
+                "table": "transactions",
+                "flagged_by_alert": 1,
+                "direction": "debit",
+                "currency": "INR",
+                "from": "2026-11-28T09:25:00",
+                "to": "2026-11-28T09:44:00"
+              }
+            }
+          ]
+        },
+        {
+          "section_id": "device_ip_location",
+          "claims": [
+            {
+              "claim_id": "C23",
+              "text": "Devices recorded in logs are DEV-0101 (android) and DEV-0102 (web).",
+              "type": "identity",
+              "value": {
+                "field": "device_id",
+                "value": "DEV-0101"
+              },
+              "source_ids": [
+                "LOG-0101",
+                "LOG-0102",
+                "LOG-0103",
+                "LOG-0104",
+                "LOG-0105",
+                "LOG-0106",
+                "LOG-0107"
+              ]
+            },
+            {
+              "claim_id": "C24",
+              "text": "IP address 198.51.100.23 located in Mumbai, India was recorded for logs LOG-0102, LOG-0103, LOG-0104, LOG-0105, and LOG-0106.",
+              "type": "identity",
+              "value": {
+                "field": "ip_address",
+                "value": "198.51.100.23"
+              },
+              "source_ids": [
+                "LOG-0102",
+                "LOG-0103",
+                "LOG-0104",
+                "LOG-0105",
+                "LOG-0106"
+              ]
+            },
+            {
+              "claim_id": "C25",
+              "text": "Two failed login attempts were recorded on device DEV-0101 at 2026-11-28T08:52:00 and 2026-11-28T08:53:00 in Mumbai due to wrong app PIN.",
+              "type": "count",
+              "value": 2,
+              "source_ids": [
+                "LOG-0102",
+                "LOG-0103"
+              ],
+              "scope": {
+                "table": "devices_logs",
+                "event_type": "login",
+                "outcome": "fail",
+                "from": "2026-11-28T08:52:00",
+                "to": "2026-11-28T08:53:00"
+              }
+            },
+            {
+              "claim_id": "C26",
+              "text": "Flagged debit transactions TXN-0105, TXN-0106, TXN-0107, and TXN-0108 are all linked to login log LOG-0105.",
+              "type": "identity",
+              "value": {
+                "field": "matching_log_id",
+                "value": "LOG-0105"
+              },
+              "source_ids": [
+                "TXN-0105",
+                "TXN-0106",
+                "TXN-0107",
+                "TXN-0108",
+                "LOG-0105"
+              ]
+            }
+          ]
+        },
+        {
+          "section_id": "aml_flags_earlier_alerts",
+          "claims": [
+            {
+              "claim_id": "C27",
+              "text": "PEP flag is 0 and sanctions hit is 0.",
+              "type": "identity",
+              "value": {
+                "field": "pep_flag",
+                "value": "0"
+              },
+              "source_ids": [
+                "KYC-0001"
+              ]
+            },
+            {
+              "claim_id": "C28",
+              "text": "AML risk category is low with notes No previous AML concerns.",
+              "type": "identity",
+              "value": {
+                "field": "risk_category",
+                "value": "low"
+              },
+              "source_ids": [
+                "KYC-0001"
+              ]
+            },
+            {
+              "claim_id": "C29",
+              "text": "There are 0 earlier alerts for customer CUS-0001.",
+              "type": "count",
+              "value": 0,
+              "source_ids": [],
+              "scope": {
+                "table": "alerts",
+                "customer_id": "CUS-0001",
+                "before": "2026-11-28T09:50:00"
+              }
+            }
+          ]
+        },
+        {
+          "section_id": "findings_risk_rating",
+          "claims": [
+            {
+              "claim_id": "C30",
+              "text": "Two failed login attempts were recorded at 2026-11-28T08:52:00 and 2026-11-28T08:53:00 from Mumbai on device DEV-0101, whereas the prior successful login at 2026-11-27T21:30:00 was from Pune.",
+              "type": "count",
+              "value": 2,
+              "source_ids": [
+                "LOG-0102",
+                "LOG-0103"
+              ],
+              "scope": {
+                "table": "devices_logs",
+                "event_type": "login",
+                "outcome": "fail",
+                "from": "2026-11-28T08:52:00",
+                "to": "2026-11-28T08:53:00"
+              },
+              "guidance_ids": [
+                "GL-03"
+              ]
+            },
+            {
+              "claim_id": "C31",
+              "text": "A UPI PIN reset was performed successfully on device DEV-0101 from Mumbai at 2026-11-28T09:05:00 using an OTP received on the phone.",
+              "type": "event",
+              "value": {
+                "event_type": "upi_pin_reset",
+                "time": "2026-11-28T09:05:00"
+              },
+              "source_ids": [
+                "LOG-0104"
+              ],
+              "guidance_ids": [
+                "GL-03"
+              ]
+            },
+            {
+              "claim_id": "C32",
+              "text": "Four flagged UPI debit transactions totaling INR 49499.0 occurred between 2026-11-28T09:25:00 and 2026-11-28T09:44:00 to Kiran Traders and QuickPay Wallet Topup.",
+              "type": "amount",
+              "value": {
+                "amount": 49499.0,
+                "currency": "INR"
+              },
+              "source_ids": [
+                "TXN-0105",
+                "TXN-0106",
+                "TXN-0107",
+                "TXN-0108"
+              ],
+              "scope": {
+                "table": "transactions",
+                "flagged_by_alert": 1,
+                "direction": "debit",
+                "currency": "INR",
+                "from": "2026-11-28T09:25:00",
+                "to": "2026-11-28T09:44:00"
+              },
+              "guidance_ids": [
+                "GL-03"
+              ]
+            },
+            {
+              "claim_id": "C33",
+              "text": "At 2026-11-28T10:30:00, a customer report was recorded via web device DEV-0102 stating the customer reported their phone stolen.",
+              "type": "event",
+              "value": {
+                "event_type": "customer_report",
+                "time": "2026-11-28T10:30:00"
+              },
+              "source_ids": [
+                "LOG-0107"
+              ],
+              "guidance_ids": [
+                "GL-03"
+              ]
+            }
+          ]
+        }
+      ],
+      "suggestions": {
+        "risk_rating": "high",
+        "recommended_action": "Restrict or freeze the account, pending review",
+        "reason": "The logs record two failed logins and a UPI PIN reset from a new location (Mumbai), followed by four rapid UPI debits totaling INR 49499.0, after which the customer reported their phone stolen.",
+        "based_on_claim_ids": [
+          "C30",
+          "C31",
+          "C32",
+          "C33"
+        ]
+      }
+    },
+    "errors": [],
+    "failed_checks": [],
+    "run_dir": "C:\\Users\\banty\\OneDrive\\Desktop\\fraud-report-generator\\runs\\A-1001\\20261202-101308"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "alert_id": "A-1002",
+  "case_kind": "normal",
+  "what_this_tests": "A standard phishing case. Everything should pass.",
+  "customer_id": "CUS-0002",
+  "customer_name": "Vikram Nair",
+  "account_number": "999900220002",
+  "suspicious_txn_count": 3,
+  "suspicious_txn_ids": ["TXN-0205", "TXN-0206", "TXN-0207"],
+  "suspicious_totals": [
+    {"currency": "INR", "direction": "debit", "amount": 60500.00}
+  ],
+  "first_suspicious_txn_time": "2026-11-29T14:12:00",
+  "last_suspicious_txn_time": "2026-11-29T14:27:00",
+  "first_event_time": "2026-11-18T09:00:00",
+  "last_event_time": "2026-11-29T15:10:00",
+  "device_ids": ["DEV-0201", "DEV-0202"],
+  "earlier_alert_ids": [],
+  "notes": ["TXN-0205 and TXN-0206 have the same amount (24,000). Both must be counted."]
+}

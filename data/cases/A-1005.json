@@ -1,0 +1,36 @@
+{
+  "case_note": "NORMAL case - mule account. New account receives money from 5 different people and quickly sends it on (one large IMPS transfer and one ATM cash withdrawal). Flagged rows include CREDITS and DEBITS, so totals must be split by direction. Has one earlier alert (A-0902). ALL DATA IS DUMMY.",
+  "customer": {
+    "customer_id": "CUS-0005", "full_name": "Arjun Pillai", "date_of_birth": "2004-06-18",
+    "account_number": "999900550005", "account_type": "savings", "account_opened_on": "2026-10-02",
+    "address": "21 Mock Colony, Hyderabad (dummy)", "phone": "+91-90000-00005", "email": "arjun.pillai@example.com"
+  },
+  "alert": {
+    "alert_id": "A-1005", "alert_type": "mule_account",
+    "alert_reason": "Credits from 5 unrelated senders moved out within hours (pass-through pattern) on a 2-month-old account",
+    "risk_score": 85, "raised_at": "2026-11-25T11:00:00", "status": "open", "source_system": "DummyFraudEngine"
+  },
+  "earlier_alerts": [
+    {"alert_id": "A-0902", "alert_type": "unusual_credit_pattern", "alert_reason": "3 credits from unknown senders in one day; customer said they were gifts", "risk_score": 48, "raised_at": "2026-11-10T16:20:00", "status": "closed", "source_system": "DummyFraudEngine"}
+  ],
+  "kyc_aml": [
+    {"kyc_id": "KYC-0005", "kyc_status": "verified", "kyc_last_updated": "2026-10-02", "id_document_type": "Aadhaar (masked)", "id_document_number": "XXXX-XXXX-1005", "risk_category": "medium", "pep_flag": 0, "sanctions_hit": 0, "aml_notes": "Declared occupation: student. Declared yearly income below 2,00,000. Earlier alert A-0902.", "checked_at": "2026-11-25T11:01:00"}
+  ],
+  "transactions": [
+    {"txn_id": "TXN-0501", "txn_time": "2026-11-20T15:00:00", "amount": 500.00, "currency": "INR", "direction": "debit", "channel": "UPI", "counterparty_name": "Mobile Recharge Co", "counterparty_account": "999988880041", "description": "Mobile recharge", "balance_after": 1500.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0502", "txn_time": "2026-11-24T11:02:00", "amount": 18000.00, "currency": "INR", "direction": "credit", "channel": "IMPS", "counterparty_name": "Neha Joshi", "counterparty_account": "999966050001", "description": "IMPS received", "balance_after": 19500.00, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0503", "txn_time": "2026-11-24T11:40:00", "amount": 22500.00, "currency": "INR", "direction": "credit", "channel": "UPI", "counterparty_name": "Imran Qureshi", "counterparty_account": "999966050002", "description": "UPI received", "balance_after": 42000.00, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0504", "txn_time": "2026-11-24T12:15:00", "amount": 9500.00, "currency": "INR", "direction": "credit", "channel": "UPI", "counterparty_name": "Lata Deshpande", "counterparty_account": "999966050003", "description": "UPI received", "balance_after": 51500.00, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0505", "txn_time": "2026-11-24T12:50:00", "amount": 31000.00, "currency": "INR", "direction": "credit", "channel": "IMPS", "counterparty_name": "Gopal Rao", "counterparty_account": "999966050004", "description": "IMPS received", "balance_after": 82500.00, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0506", "txn_time": "2026-11-24T13:05:00", "amount": 80000.00, "currency": "INR", "direction": "debit", "channel": "IMPS", "counterparty_name": "Crestline Exports", "counterparty_account": "999977050001", "description": "IMPS transfer", "balance_after": 2500.00, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0507", "txn_time": "2026-11-25T10:20:00", "amount": 27000.00, "currency": "INR", "direction": "credit", "channel": "IMPS", "counterparty_name": "Farah Ali", "counterparty_account": "999966050005", "description": "IMPS received", "balance_after": 29500.00, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0508", "txn_time": "2026-11-25T10:48:00", "amount": 26500.00, "currency": "INR", "direction": "debit", "channel": "ATM", "counterparty_name": "ATM cash withdrawal", "counterparty_account": "", "description": "Cash withdrawal at ATM-HYD-0042", "balance_after": 3000.00, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0509", "txn_time": "2026-11-25T18:30:00", "amount": 250.00, "currency": "INR", "direction": "debit", "channel": "UPI", "counterparty_name": "Chai Point Stall", "counterparty_account": "999988880042", "description": "Tea", "balance_after": 2750.00, "flagged_by_alert": 0}
+  ],
+  "devices_logs": [
+    {"log_id": "LOG-0501", "event_time": "2026-11-24T10:55:00", "event_type": "login", "device_id": "DEV-0501", "device_type": "android", "ip_address": "203.0.113.51", "location_city": "Hyderabad", "location_country": "India", "outcome": "success", "details": "Usual device"},
+    {"log_id": "LOG-0502", "event_time": "2026-11-24T12:58:00", "event_type": "beneficiary_added", "device_id": "DEV-0501", "device_type": "android", "ip_address": "203.0.113.51", "location_city": "Hyderabad", "location_country": "India", "outcome": "success", "details": "New payee Crestline Exports added"},
+    {"log_id": "LOG-0503", "event_time": "2026-11-24T13:03:00", "event_type": "login", "device_id": "DEV-0502", "device_type": "android", "ip_address": "198.51.100.200", "location_city": "Hyderabad", "location_country": "India", "outcome": "success", "details": "Second phone logged in to the same account"},
+    {"log_id": "LOG-0504", "event_time": "2026-11-25T10:47:00", "event_type": "atm_card_used", "device_id": "DEV-0503", "device_type": "atm", "ip_address": "", "location_city": "Hyderabad", "location_country": "India", "outcome": "success", "details": "Debit card and PIN used at ATM-HYD-0042"}
+  ]
+}

@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{% block title %}Review {{ report.report_id }}{% endblock %}
+{% block content %}
+<div class="review-head">
+  <h1>Review {{ report.report_id }} <small>alert {{ report.alert_id }} - version {{ report.version }}</small></h1>
+  <span class="badge badge-{{ report.status }}">{{ report.status }}</span>
+</div>
+{% if sections %}
+<p class="export-links">Export:
+  <a href="{{ url_for('export', report_id=report.report_id, format='pdf', kind='full') }}">Full report (PDF)</a> |
+  <a href="{{ url_for('export', report_id=report.report_id, format='docx', kind='full') }}">Full report (Word)</a> |
+  <a href="{{ url_for('export', report_id=report.report_id, format='pdf', kind='short') }}">2-page note (PDF)</a> |
+  <a href="{{ url_for('export', report_id=report.report_id, format='docx', kind='short') }}">2-page note (Word)</a>
+  {% if report.status not in ('approved', 'filed') %}<small>- exports carry "DRAFT - NOT APPROVED" until approval</small>{% endif %}
+</p>
+{% endif %}
+
+{% if current_user.role != 'analyst' %}
+<p class="flash flash-ok">You are viewing as {{ ROLES[current_user.role] }}: <strong>read-only</strong>.
+Only an analyst can edit, reject, approve or file a report. You can read it, check the evidence and export it.</p>
+{% endif %}
+
+{# Step 8C: a rejected report says clearly who rejected it and why. #}
+{% if report.status == 'rejected' %}
+<div class="warning-box">
+  <strong>REJECTED{% if rejection %} by {{ rejection.analyst_name }} on {{ rejection.created_at }}{% endif %}.</strong>
+  {% if rejection %}<br>Category: {{ categories.get(rejection.category, rejection.category) }}{% endif %}
+  <br>Reason: {{ report.decision_reason or (rejection.reason if rejection else '(no reason saved)') }}
+  <p>This report will never be filed. An analyst can generate a new draft from the alert list.</p>
+</div>
+{% endif %}
+
+{% if report.status == 'error' and not failed %}
+<div class="warning-box">
+  <strong>The report could not be generated.</strong>
+  {% if report.decision_reason %}It was {{ report.decision_reason }}.{% else %}No model answer was recorded.{% endif %}
+  An analyst can click "Generate report" on the alert list to try again.
+</div>
+{% endif %}
+
+{% if failed %}
+<div class="warning-box">
+  <strong>{% if report.status == 'error' %}The report could not be generated.{% else %}NEEDS MANUAL ATTENTION:
+  these checks still failed after the last try. Check each point against the evidence before approving.{% endif %}</strong>
+  <ul>{% for e in failed %}<li>{% if e.check == 'model' %}<strong>Problem reaching the AI model:</strong>
+    {% else %}<strong>{{ e.plain }}</strong> <code>{{ e.check }}</code><br>{% endif %}{{ e.message }}</li>{% endfor %}</ul>
+  {% if report.status == 'error' %}<p>Nothing was invented: no draft was saved. An analyst can click
+  "Generate report" on the alert list to try again.</p>{% endif %}
+</div>
+{% endif %}
+
+<div class="review-grid">
+  <!-- LEFT: the draft report -->
+  <div class="pane">
+    {% if report_html %}{{ report_html | safe }}{% else %}<p class="muted">This report has no draft text.</p>{% endif %}
+  </div>
+
+  <!-- RIGHT: evidence for THIS alert only -->
+  <div class="pane evidence">
+    <h2>Evidence for {{ case.alert_id }} only</h2>
+    <div id="record-detail" class="record-detail">Click a source ID in the report to see its original record here.</div>
+
+    <h3>Alert and customer</h3>
+    <table class="grid small">
+      <tr data-record-id="{{ case.alert_id }}"><td>{{ case.alert_id }}</td><td>{{ case.alert.alert_type }}, raised {{ case.alert.raised_at }}</td></tr>
+      <tr data-record-id="{{ case.customer.customer_id }}"><td>{{ case.customer.customer_id }}</td><td>{{ case.customer.full_name }}, account {{ case.customer.account_number }}</td></tr>
+    </table>
+
+    <h3>KYC / AML</h3>
+    <table class="grid small">
+      {% for k in case.kyc_aml %}
+      <tr data-record-id="{{ k.kyc_id }}"><td>{{ k.kyc_id }}</td><td>{{ k.kyc_status }}, updated {{ k.kyc_last_updated }}, risk {{ k.risk_category }}, PEP {{ k.pep_flag }}, sanctions {{ k.sanctions_hit }}</td></tr>
+      {% endfor %}
+    </table>
+
+    <h3>Transactions <small>(* = flagged by the alert)</small></h3>
+    <table class="grid small">
+      {% for t in case.transactions + case.other_transactions %}
+      <tr data-record-id="{{ t.txn_id }}" class="{{ 'flagged' if t.flagged_by_alert == 1 }}">
+        <td>{{ '*' if t.flagged_by_alert == 1 }}{{ t.txn_id }}</td><td>{{ t.txn_time }}</td>
+        <td>{{ t.direction }}</td><td class="num">{{ '{:,.2f}'.format(t.amount) }} {{ t.currency }}</td>
+        <td>{{ t.channel }} {{ t.counterparty_name }}</td></tr>
+      {% endfor %}
+    </table>
+
+    <h3>Device / IP / location / audit logs</h3>
+    <table class="grid small">
+      {% for g in case.devices_logs %}
+      <tr data-record-id="{{ g.log_id }}"><td>{{ g.log_id }}</td><td>{{ g.event_time }}</td><td>{{ g.event_type }}</td>
+        <td>{{ g.device_id }} {{ g.ip_address }} {{ g.location_city }}</td><td>{{ g.outcome }}</td></tr>
+      {% endfor %}
+    </table>
+
+    <h3>Earlier alerts (same customer)</h3>
+    <table class="grid small">
+      {% for a in case.earlier_alerts %}
+      <tr data-record-id="{{ a.alert_id }}"><td>{{ a.alert_id }}</td><td>{{ a.alert_type }}, {{ a.raised_at }}, {{ a.status }}</td></tr>
+      {% else %}<tr><td class="muted">None</td></tr>{% endfor %}
+    </table>
+
+    {% if case.data_gaps %}
+    <h3>Data gaps (data not available)</h3>
+    <ul class="small">{% for g in case.data_gaps %}<li>{{ g.source_id }} - {{ g.field }}: {{ g.message }}</li>{% endfor %}</ul>
+    {% endif %}
+
+    <h3>Timeline</h3>
+    <table class="grid small">
+      {% for e in timeline %}
+      <tr class="{{ 'flagged' if e.flagged }}"><td>{{ e.time }}</td><td>{{ e.source_id }}</td><td>{{ e.event_type }}</td>
+        <td>{{ e.description }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+
+<!-- ACTIONS -->
+{% if can_edit and sections %}
+<div class="actions">
+  <form method="post" action="{{ url_for('edit_section', report_id=report.report_id) }}" class="card">
+    <h2>Edit a section</h2>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Section
+      <select name="section_id" id="section-select" required>
+        <option value="">-- choose --</option>
+        {% for sid, s in sections.items() %}<option value="{{ sid }}">{{ s.title }}</option>{% endfor %}
+      </select></label>
+    <label>Text (one statement per line; keep source IDs in [brackets])
+      <textarea name="new_text" id="section-text" rows="8" required></textarea></label>
+    <label>Category
+      <select name="category" required><option value="">-- choose --</option>
+        {% for key, label in categories.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+      </select></label>
+    <label>Reason for the change <input name="reason" required></label>
+    <p class="hint">Your edit is saved as your own text and is not re-checked automatically.</p>
+    <button type="submit" class="btn">Save edit</button>
+  </form>
+
+  <div class="card">
+    <h2>Approve</h2>
+    <form method="post" action="{{ url_for('approve', report_id=report.report_id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Your risk rating
+        <select name="risk_rating" required><option value="">-- choose --</option>
+          {% for r in risk_ratings %}<option>{{ r }}</option>{% endfor %}</select></label>
+      <label>Your recommended action
+        <select name="final_action" required><option value="">-- choose --</option>
+          {% for a in actions %}<option>{{ a }}</option>{% endfor %}</select></label>
+      {% if report.status == 'needs_manual_attention' %}
+      <label class="check"><input type="checkbox" name="manual_ack" value="yes" required>
+        I have checked the failed checks manually against the evidence</label>
+      {% endif %}
+      <label>Note (optional) <input name="note"></label>
+      <button type="submit" class="btn primary">Approve</button>
+    </form>
+
+    {% if any_edited %}
+    <form method="post" action="{{ url_for('recheck_edits', report_id=report.report_id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn">Re-run checks on my edits</button>
+    </form>
+    {% endif %}
+
+    <h2>Reject</h2>
+    <form method="post" action="{{ url_for('reject', report_id=report.report_id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Category
+        <select name="category" required><option value="">-- choose --</option>
+          {% for key, label in categories.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+        </select></label>
+      <label>Reason (required) <input name="reason" required></label>
+      <button type="submit" class="btn danger">Reject</button>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+{% if can_file %}
+<form method="post" action="{{ url_for('file_report', report_id=report.report_id) }}" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <p>Approved by {{ report.approved_by }} on {{ report.approved_at }}.</p>
+  <button type="submit" class="btn primary">File report</button>
+</form>
+{% endif %}
+
+{% if feedback %}
+<section class="card">
+  <h2>Analyst changes on this report</h2>
+  <table class="grid small">
+    <tr><th>When</th><th>Who</th><th>Section</th><th>Category</th><th>Reason</th></tr>
+    {% for f in feedback %}
+    <tr><td>{{ f.created_at }}</td><td>{{ f.analyst_name }}</td><td>{{ f.section }}</td>
+        <td>{{ categories.get(f.category, f.category) }}</td><td>{{ f.reason }}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% endif %}
+
+<script id="records-data" type="application/json">{{ records | tojson }}</script>
+<script id="sections-data" type="application/json">{{ (sections or {}) | tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='review.js') }}"></script>{% endblock %}

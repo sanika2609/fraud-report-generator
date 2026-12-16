@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Metrics{% endblock %}
+
+{# Small helpers: show "no data yet" instead of a number whenever there is nothing to calculate. #}
+{% macro pct(r) -%}
+  {%- if r == NO_DATA -%}<span class="nodata">no data yet</span>
+  {%- else -%}{{ '%.0f' % (r.rate * 100) }}% <small>({{ r.count }} of {{ r.of }})</small>{%- endif -%}
+{%- endmacro %}
+{% macro secs(x) -%}
+  {%- if x < 90 -%}{{ '%.1f' % x }} s{%- else -%}{{ '%.1f' % (x / 60) }} min{%- endif -%}
+{%- endmacro %}
+{% macro bar(value, biggest) -%}
+  <span class="bar"><span style="width: {{ (100 * value / biggest) if biggest else 0 }}%"></span></span>
+{%- endmacro %}
+
+{% block content %}
+<h1>Metrics</h1>
+<p class="hint">Calculated only from the saved loop runs, reports and analyst feedback. Where a number cannot be
+calculated, it says "no data yet" - nothing is estimated.
+Reports checked: {{ m.reports_checked }}{% if m.model_error_reports %}; {{ m.model_error_reports }} more run(s) got no
+usable answer from the model (unreachable or unreadable) and are left out of the check numbers{% endif %}.</p>
+
+<div class="metric-grid">
+  <section class="card metric">
+    <h2>First-time failure rate</h2>
+    <p class="big">{{ pct(m.first_time_failure) }}</p>
+    <p class="explain">Share of reports whose first draft failed at least one check and had to be sent back to the
+    model. Lower is better.</p>
+  </section>
+
+  <section class="card metric">
+    <h2>Average tries per report</h2>
+    <p class="big">{% if m.tries == NO_DATA %}<span class="nodata">no data yet</span>{% else %}{{ '%.2f' % m.tries.average }}{% endif %}</p>
+    <p class="explain">How many attempts (draft + fixes) a report needed on average. 1 means every report passed
+    first time; the maximum is 3.</p>
+  </section>
+
+  <section class="card metric">
+    <h2>Needs manual attention</h2>
+    <p class="big">{% if m.tries == NO_DATA %}<span class="nodata">no data yet</span>{% else %}{{ pct(m.tries.needs_manual_attention) }}{% endif %}</p>
+    <p class="explain">Reports where errors were still found after 3 tries, so a person had to check them by hand.</p>
+  </section>
+
+  <section class="card metric">
+    <h2>Time from Generate to draft ready</h2>
+    {% if m.time_to_draft == NO_DATA %}<p class="big"><span class="nodata">no data yet</span></p>
+    {% else %}
+    <p class="big">{{ secs(m.time_to_draft.average) }} <small>average</small></p>
+    <p>Fastest {{ secs(m.time_to_draft.fastest) }}, slowest {{ secs(m.time_to_draft.slowest) }}
+       ({{ m.time_to_draft.reports }} reports)</p>
+    {% endif %}
+    <p class="explain">How long the analyst waits after clicking Generate until the checked draft is ready
+    (all tries included).</p>
+  </section>
+
+  <section class="card metric">
+    <h2>Analyst edit rate</h2>
+    <p class="big">{% if m.edits == NO_DATA %}<span class="nodata">no data yet</span>{% else %}{{ pct(m.edits.edit_rate) }}{% endif %}</p>
+    <p class="explain">Share of reports where the analyst changed at least one section. Rejections are not counted
+    as edits.</p>
+  </section>
+
+  <section class="card metric">
+    <h2>Approved vs rejected</h2>
+    {% if m.decisions == NO_DATA %}<p class="big"><span class="nodata">no data yet</span></p>
+    {% else %}
+    <table class="grid small">
+      {% set biggest = [m.decisions.approved, m.decisions.rejected, m.decisions.waiting] | max %}
+      <tr><td>Approved / filed</td><td class="num">{{ m.decisions.approved }}</td><td>{{ bar(m.decisions.approved, biggest) }}</td></tr>
+      <tr><td>Rejected</td><td class="num">{{ m.decisions.rejected }}</td><td>{{ bar(m.decisions.rejected, biggest) }}</td></tr>
+      <tr><td>Waiting for a decision</td><td class="num">{{ m.decisions.waiting }}</td><td>{{ bar(m.decisions.waiting, biggest) }}</td></tr>
+    </table>
+    {% endif %}
+    <p class="explain">What analysts decided about the drafts that reached them.</p>
+  </section>
+</div>
+
+<div class="metric-grid two">
+  <section class="card">
+    <h2>Which checks fail most</h2>
+    {% if m.check_failures == NO_DATA %}<p><span class="nodata">no data yet</span></p>
+    {% else %}
+    <table class="grid small">
+      <tr><th>Check</th><th class="num">Attempts failed</th><th></th></tr>
+      {% set biggest = m.check_failures.rows[0].failed_attempts %}
+      {% for r in m.check_failures.rows %}
+      <tr><td><code>{{ r.check }}</code></td><td class="num">{{ r.failed_attempts }}</td><td>{{ bar(r.failed_attempts, biggest) }}</td></tr>
+      {% endfor %}
+    </table>
+    <p class="explain">Out of {{ m.check_failures.attempts }} attempts in total: in how many did each check find at
+    least one error. The top rows show what the model gets wrong most often - a hint for improving the prompt.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Sections edited most</h2>
+    {% if m.edits == NO_DATA or m.edits.by_section == NO_DATA %}<p><span class="nodata">no data yet</span></p>
+    {% else %}
+    <table class="grid small">
+      <tr><th>Section</th><th class="num">Edits</th><th></th></tr>
+      {% set biggest = m.edits.by_section[0][1] %}
+      {% for section, n in m.edits.by_section %}
+      <tr><td>{{ section }}</td><td class="num">{{ n }}</td><td>{{ bar(n, biggest) }}</td></tr>
+      {% endfor %}
+    </table>
+    <p class="explain">Which report sections analysts correct most often - a hint for improving the template or
+    prompt for that section (details: <code>python app/show_feedback.py</code>).</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

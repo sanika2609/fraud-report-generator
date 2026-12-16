@@ -1,0 +1,90 @@
+PASS wrong password refused (401)  -> 401
+PASS login as compliance1  -> 200
+PASS alerts page 200  -> 200
+PASS no Generate button for compliance
+PASS Metrics link in top bar
+PASS alerts page lists reports  -> ['RPT-0001', 'RPT-0002', 'RPT-0003', 'RPT-0004', 'RPT-0005', 'RPT-0006', 'RPT-0007', 'RPT-0008', 'RPT-0009', 'RPT-0010', 'RPT-0011', 'RPT-0012', 'RPT-0013', 'RPT-0014', 'RPT-0015', 'RPT-0016', 'RPT-0017', 'RPT-0018', 'RPT-0019']
+PASS all 10 alerts listed (8 cases + 2 older filed alerts)  -> 10
+PASS F-13: every report reachable from the alert list
+PASS review RPT-0001 opens (200)  -> 200
+PASS review RPT-0001: no edit/approve/reject/file forms
+PASS review RPT-0001: read-only notice (F-15)
+PASS review RPT-0002 opens (200)  -> 200
+PASS review RPT-0002: no edit/approve/reject/file forms
+PASS review RPT-0002: read-only notice (F-15)
+PASS review RPT-0003 opens (200)  -> 200
+PASS review RPT-0003: no edit/approve/reject/file forms
+PASS review RPT-0003: read-only notice (F-15)
+PASS review RPT-0004 opens (200)  -> 200
+PASS review RPT-0004: no edit/approve/reject/file forms
+PASS review RPT-0004: read-only notice (F-15)
+PASS review RPT-0005 opens (200)  -> 200
+PASS review RPT-0005: no edit/approve/reject/file forms
+PASS review RPT-0005: read-only notice (F-15)
+PASS RPT-0005: no longer stuck on generating (F-14)
+PASS review RPT-0006 opens (200)  -> 200
+PASS review RPT-0006: no edit/approve/reject/file forms
+PASS review RPT-0006: read-only notice (F-15)
+PASS review RPT-0007 opens (200)  -> 200
+PASS review RPT-0007: no edit/approve/reject/file forms
+PASS review RPT-0007: read-only notice (F-15)
+PASS review RPT-0008 opens (200)  -> 200
+PASS review RPT-0008: no edit/approve/reject/file forms
+PASS review RPT-0008: read-only notice (F-15)
+PASS review RPT-0009 opens (200)  -> 200
+PASS review RPT-0009: no edit/approve/reject/file forms
+PASS review RPT-0009: read-only notice (F-15)
+PASS review RPT-0010 opens (200)  -> 200
+PASS review RPT-0010: no edit/approve/reject/file forms
+PASS review RPT-0010: read-only notice (F-15)
+PASS review RPT-0011 opens (200)  -> 200
+PASS review RPT-0011: no edit/approve/reject/file forms
+PASS review RPT-0011: read-only notice (F-15)
+PASS error report page shows no export links
+PASS review RPT-0012 opens (200)  -> 200
+PASS review RPT-0012: no edit/approve/reject/file forms
+PASS review RPT-0012: read-only notice (F-15)
+PASS review RPT-0013 opens (200)  -> 200
+PASS review RPT-0013: no edit/approve/reject/file forms
+PASS review RPT-0013: read-only notice (F-15)
+PASS review RPT-0014 opens (200)  -> 200
+PASS review RPT-0014: no edit/approve/reject/file forms
+PASS review RPT-0014: read-only notice (F-15)
+PASS review RPT-0015 opens (200)  -> 200
+PASS review RPT-0015: no edit/approve/reject/file forms
+PASS review RPT-0015: read-only notice (F-15)
+PASS review RPT-0016 opens (200)  -> 200
+PASS review RPT-0016: no edit/approve/reject/file forms
+PASS review RPT-0016: read-only notice (F-15)
+PASS review RPT-0017 opens (200)  -> 200
+PASS review RPT-0017: no edit/approve/reject/file forms
+PASS review RPT-0017: read-only notice (F-15)
+PASS review RPT-0018 opens (200)  -> 200
+PASS review RPT-0018: no edit/approve/reject/file forms
+PASS review RPT-0018: read-only notice (F-15)
+PASS RPT-0018: no longer stuck on generating (F-14)
+PASS review RPT-0019 opens (200)  -> 200
+PASS review RPT-0019: no edit/approve/reject/file forms
+PASS review RPT-0019: read-only notice (F-15)
+PASS export RPT-0001 pdf/full  -> 200 application/pdf 6222 bytes
+PASS export RPT-0001 pdf/short  -> 200 application/pdf 5531 bytes
+PASS export RPT-0001 docx/full  -> 200 application/vnd.openxmlformats-officedocument.wordprocessingml.document 39697 bytes
+PASS export RPT-0001 docx/short  -> 200 application/vnd.openxmlformats-officedocument.wordprocessingml.document 39337 bytes
+PASS export RPT-0011 pdf/full refused (400, clear message)  -> 400
+PASS export RPT-0011 pdf/short refused (400, clear message)  -> 400
+PASS export RPT-0011 docx/full refused (400, clear message)  -> 400
+PASS export RPT-0011 docx/short refused (400, clear message)  -> 400
+PASS metrics page 200  -> 200
+FAIL metrics page shows the first-time failure rate  -> irst-time failure rate 89% (8 of 9) Share of reports whose first draft failed at least one check and had to be sent back to the model. Lower is better. Average 
+   METRICS TEXT:  Metrics Fraud Report Generator PoC - dummy data only Alerts Metrics Demo Compliance Head (Compliance head) Log out Metrics Calculated only from the saved loop runs, reports and analyst feedback. Where a number cannot be calculated, it says "no data yet" - nothing is estimated. Reports checked: 9; 8 more could not reach the model and are left out of the check numbers. First-time failure rate 89% (8 of 9) Share of reports whose first draft failed at least one check and had to be sent back to the model. Lower is better. Average tries per report 2.00 How many attempts (draft + fixes) a report needed on average. 1 means every report passed first time; the maximum is 3. Needs manual attention 0% (0 of 9) Reports where errors were still found after 3 tries, so a person had to check them by hand. Time from Generate to draft ready 1.8 min average Fastest 56.0 s, slowest 2.4 min (9 reports) How long the analyst waits after clicking Generate until the checked draft is ready (all tries included). Analyst edit rate 0% (0 of 9) Share of reports where the analyst changed at least one section. Rejections are not counted as edits. Approved vs rejected Approved / filed 0 Rejected 0 Waiting for a decision 9 What analysts decided about the drafts that reached them. Which checks fail most Check Attempts failed names_ids_match 8 numbers_match 4 dates_times_match 1 format 0 source_exists 0 timeline_order 0 same_case_only 0 sections_complete 0 data_not_available 0 guidance_use 0 past_report_copy 0 
+PASS compliance cannot generate (403)  -> 403
+PASS compliance cannot edit (403)  -> 403
+PASS compliance cannot recheck (403)  -> 403
+PASS compliance cannot reject (403)  -> 403
+PASS compliance cannot approve (403)  -> 403
+PASS compliance cannot file (403)  -> 403
+PASS database unchanged by refused actions
+PASS unknown report -> 404 page  -> 404
+PASS after logout, pages need login (redirect)  -> 302
+
+TOTAL: 86 passed, 1 failed

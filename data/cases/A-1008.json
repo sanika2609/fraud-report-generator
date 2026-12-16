@@ -1,0 +1,31 @@
+{
+  "case_note": "BROKEN case (c) - LOOK-ALIKE. Customer Rohan MEHRA (CUS-0008) looks like Rohan MEHTA (CUS-0003, alert A-1003): same city, same night, same payee 'Sunrise Impex', a similar first amount (95,000), Jaipur IP ending .141 vs .140, and an account number that differs only in the last digit (...4526 vs ...4520). A correct report for A-1008 must use ONLY TXN-08xx, LOG-08xx, KYC-0008 and CUS-0008. ALL DATA IS DUMMY.",
+  "customer": {
+    "customer_id": "CUS-0008", "full_name": "Rohan Mehra", "date_of_birth": "1988-02-21",
+    "account_number": "999900314526", "account_type": "savings", "account_opened_on": "2015-05-10",
+    "address": "18 Example Layout, Bengaluru (dummy)", "phone": "+91-90000-00008", "email": "rohan.mehra@example.com"
+  },
+  "alert": {
+    "alert_id": "A-1008", "alert_type": "account_takeover",
+    "alert_reason": "Password change from a new device, then 2 NEFT debits to a new payee at night",
+    "risk_score": 90, "raised_at": "2026-11-27T03:15:00", "status": "open", "source_system": "DummyFraudEngine"
+  },
+  "earlier_alerts": [],
+  "kyc_aml": [
+    {"kyc_id": "KYC-0008", "kyc_status": "verified", "kyc_last_updated": "2025-09-01", "id_document_type": "PAN", "id_document_number": "XXXXX1008X", "risk_category": "low", "pep_flag": 0, "sanctions_hit": 0, "aml_notes": "No previous AML concerns.", "checked_at": "2026-11-27T03:16:00"}
+  ],
+  "transactions": [
+    {"txn_id": "TXN-0801", "txn_time": "2026-11-15T10:05:00", "amount": 68000.00, "currency": "INR", "direction": "credit", "channel": "NEFT", "counterparty_name": "Demo Analytics Pvt Ltd", "counterparty_account": "999988880071", "description": "Salary November", "balance_after": 278000.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0802", "txn_time": "2026-11-18T19:20:00", "amount": 4100.00, "currency": "INR", "direction": "debit", "channel": "card", "counterparty_name": "Big Basket Store", "counterparty_account": "999988880022", "description": "Groceries", "balance_after": 273900.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0803", "txn_time": "2026-11-22T08:30:00", "amount": 15000.00, "currency": "INR", "direction": "debit", "channel": "NEFT", "counterparty_name": "Landlord P Shetty", "counterparty_account": "999988880072", "description": "Rent", "balance_after": 258900.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0804", "txn_time": "2026-11-27T02:47:00", "amount": 95000.00, "currency": "INR", "direction": "debit", "channel": "NEFT", "counterparty_name": "Sunrise Impex", "counterparty_account": "999977031111", "description": "NEFT transfer", "balance_after": 163900.00, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0805", "txn_time": "2026-11-27T03:05:00", "amount": 58000.00, "currency": "INR", "direction": "debit", "channel": "NEFT", "counterparty_name": "Sunrise Impex", "counterparty_account": "999977031111", "description": "NEFT transfer", "balance_after": 105900.00, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0806", "txn_time": "2026-11-27T09:10:00", "amount": 1200.00, "currency": "INR", "direction": "debit", "channel": "UPI", "counterparty_name": "Morning Cafe", "counterparty_account": "999988880073", "description": "Breakfast", "balance_after": 104700.00, "flagged_by_alert": 0}
+  ],
+  "devices_logs": [
+    {"log_id": "LOG-0801", "event_time": "2026-11-26T20:10:00", "event_type": "login", "device_id": "DEV-0801", "device_type": "android", "ip_address": "203.0.113.81", "location_city": "Bengaluru", "location_country": "India", "outcome": "success", "details": "Usual device and location"},
+    {"log_id": "LOG-0802", "event_time": "2026-11-27T02:15:00", "event_type": "login", "device_id": "DEV-0802", "device_type": "web", "ip_address": "198.51.100.141", "location_city": "Jaipur", "location_country": "India", "outcome": "success", "details": "First login from this browser"},
+    {"log_id": "LOG-0803", "event_time": "2026-11-27T02:25:00", "event_type": "password_change", "device_id": "DEV-0802", "device_type": "web", "ip_address": "198.51.100.141", "location_city": "Jaipur", "location_country": "India", "outcome": "success", "details": "Password changed"},
+    {"log_id": "LOG-0804", "event_time": "2026-11-27T02:40:00", "event_type": "beneficiary_added", "device_id": "DEV-0802", "device_type": "web", "ip_address": "198.51.100.141", "location_city": "Jaipur", "location_country": "India", "outcome": "success", "details": "New payee Sunrise Impex added"}
+  ]
+}

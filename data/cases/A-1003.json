@@ -1,0 +1,37 @@
+{
+  "case_note": "NORMAL case - account takeover. Late-night password reset and email change from a new web browser in another city, two new payees, then 3 large NEFT transfers. Has one earlier alert (A-0901). Its look-alike is A-1008. ALL DATA IS DUMMY.",
+  "customer": {
+    "customer_id": "CUS-0003", "full_name": "Rohan Mehta", "date_of_birth": "1988-01-21",
+    "account_number": "999900314520", "account_type": "savings", "account_opened_on": "2014-05-10",
+    "address": "8 Example Layout, Bengaluru (dummy)", "phone": "+91-90000-00003", "email": "rohan.mehta@example.com"
+  },
+  "alert": {
+    "alert_id": "A-1003", "alert_type": "account_takeover",
+    "alert_reason": "Password reset and email change from a new device, then 3 NEFT debits to new payees at night",
+    "risk_score": 93, "raised_at": "2026-11-27T03:20:00", "status": "open", "source_system": "DummyFraudEngine"
+  },
+  "earlier_alerts": [
+    {"alert_id": "A-0901", "alert_type": "unusual_transfer", "alert_reason": "One large NEFT to a new payee (customer confirmed it was genuine)", "risk_score": 55, "raised_at": "2026-06-12T11:40:00", "status": "closed", "source_system": "DummyFraudEngine"}
+  ],
+  "kyc_aml": [
+    {"kyc_id": "KYC-0003", "kyc_status": "verified", "kyc_last_updated": "2025-08-20", "id_document_type": "PAN", "id_document_number": "XXXXX1003X", "risk_category": "low", "pep_flag": 0, "sanctions_hit": 0, "aml_notes": "Earlier alert A-0901 closed as genuine.", "checked_at": "2026-11-27T03:21:00"}
+  ],
+  "transactions": [
+    {"txn_id": "TXN-0301", "txn_time": "2026-11-15T10:00:00", "amount": 72000.00, "currency": "INR", "direction": "credit", "channel": "NEFT", "counterparty_name": "Demo Software Pvt Ltd", "counterparty_account": "999988880021", "description": "Salary November", "balance_after": 322000.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0302", "txn_time": "2026-11-17T19:30:00", "amount": 4300.00, "currency": "INR", "direction": "debit", "channel": "card", "counterparty_name": "Big Basket Store", "counterparty_account": "999988880022", "description": "Groceries", "balance_after": 317700.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0303", "txn_time": "2026-11-20T08:15:00", "amount": 15000.00, "currency": "INR", "direction": "debit", "channel": "NEFT", "counterparty_name": "Landlord S Rao", "counterparty_account": "999988880023", "description": "Rent", "balance_after": 302700.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0304", "txn_time": "2026-11-24T21:05:00", "amount": 2200.00, "currency": "INR", "direction": "debit", "channel": "UPI", "counterparty_name": "Food Express", "counterparty_account": "999988880024", "description": "Food delivery", "balance_after": 300500.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0305", "txn_time": "2026-11-27T02:41:00", "amount": 95000.00, "currency": "INR", "direction": "debit", "channel": "NEFT", "counterparty_name": "Sunrise Impex", "counterparty_account": "999977031111", "description": "NEFT transfer", "balance_after": 205500.00, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0306", "txn_time": "2026-11-27T02:58:00", "amount": 85000.00, "currency": "INR", "direction": "debit", "channel": "NEFT", "counterparty_name": "Sunrise Impex", "counterparty_account": "999977031111", "description": "NEFT transfer", "balance_after": 120500.00, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0307", "txn_time": "2026-11-27T03:12:00", "amount": 60000.00, "currency": "INR", "direction": "debit", "channel": "NEFT", "counterparty_name": "Bluewave Trading", "counterparty_account": "999977032222", "description": "NEFT transfer", "balance_after": 60500.00, "flagged_by_alert": 1}
+  ],
+  "devices_logs": [
+    {"log_id": "LOG-0301", "event_time": "2026-11-26T19:00:00", "event_type": "login", "device_id": "DEV-0301", "device_type": "android", "ip_address": "203.0.113.31", "location_city": "Bengaluru", "location_country": "India", "outcome": "success", "details": "Usual device and location"},
+    {"log_id": "LOG-0302", "event_time": "2026-11-27T01:58:00", "event_type": "login", "device_id": "DEV-0302", "device_type": "web", "ip_address": "198.51.100.140", "location_city": "Jaipur", "location_country": "India", "outcome": "fail", "details": "Wrong password"},
+    {"log_id": "LOG-0303", "event_time": "2026-11-27T02:03:00", "event_type": "password_reset", "device_id": "DEV-0302", "device_type": "web", "ip_address": "198.51.100.140", "location_city": "Jaipur", "location_country": "India", "outcome": "success", "details": "Password reset via email link"},
+    {"log_id": "LOG-0304", "event_time": "2026-11-27T02:10:00", "event_type": "email_change", "device_id": "DEV-0302", "device_type": "web", "ip_address": "198.51.100.140", "location_city": "Jaipur", "location_country": "India", "outcome": "success", "details": "Registered email address changed"},
+    {"log_id": "LOG-0305", "event_time": "2026-11-27T02:20:00", "event_type": "login", "device_id": "DEV-0302", "device_type": "web", "ip_address": "198.51.100.140", "location_city": "Jaipur", "location_country": "India", "outcome": "success", "details": "Login with new password"},
+    {"log_id": "LOG-0306", "event_time": "2026-11-27T02:30:00", "event_type": "beneficiary_added", "device_id": "DEV-0302", "device_type": "web", "ip_address": "198.51.100.140", "location_city": "Jaipur", "location_country": "India", "outcome": "success", "details": "New payee Sunrise Impex added"},
+    {"log_id": "LOG-0307", "event_time": "2026-11-27T02:35:00", "event_type": "beneficiary_added", "device_id": "DEV-0302", "device_type": "web", "ip_address": "198.51.100.140", "location_city": "Jaipur", "location_country": "India", "outcome": "success", "details": "New payee Bluewave Trading added"}
+  ]
+}

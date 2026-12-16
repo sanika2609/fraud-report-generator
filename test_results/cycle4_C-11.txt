@@ -1,0 +1,136 @@
+﻿Using the FAKE offline model (rules, not AI) - for demos and tests only.
+Running the check loop for A-1001 (max 3 attempts) with TAMPER mode ...
+
+--- Attempt 1 of 3 (v3, 0.0s): FAILED -> sending the errors back to the model
+    !! TAMPERED on purpose: C6 amount changed from 49,499.00 to 59,499.00
+    checks passed: 10, failed: 1 (numbers_match)
+    - [numbers_match] C6: Total wrong: report says 59,499.00 INR, actual 49,499.00 INR (sources
+      TXN-0105, TXN-0106, TXN-0107, TXN-0108).
+
+--- Attempt 2 of 3 (fix-v1, 0.0s): PASSED
+    checks passed: 11, failed: 0
+
+======================================================================
+FINAL STATUS: PASSED - saved as a DRAFT for analyst review
+Report: RPT-0001   Attempts: 2
+Files: C:\Users\banty\OneDrive\Desktop\fraud-report-generator\runs\A-1001\20261203-110633
+
+Using the FAKE offline model (rules, not AI) - for demos and tests only.
+Running the check loop for A-1002 (max 3 attempts) with TAMPER mode ...
+
+--- Attempt 1 of 3 (v3, 0.0s): FAILED -> sending the errors back to the model
+    !! TAMPERED on purpose: C6 amount changed from 60,500.00 to 70,500.00
+    checks passed: 10, failed: 1 (numbers_match)
+    - [numbers_match] C6: Total wrong: report says 70,500.00 INR, actual 60,500.00 INR (sources
+      TXN-0205, TXN-0206, TXN-0207).
+
+--- Attempt 2 of 3 (fix-v1, 0.0s): PASSED
+    checks passed: 11, failed: 0
+
+======================================================================
+FINAL STATUS: PASSED - saved as a DRAFT for analyst review
+Report: RPT-0002   Attempts: 2
+Files: C:\Users\banty\OneDrive\Desktop\fraud-report-generator\runs\A-1002\20261203-110638
+
+Using the FAKE offline model (rules, not AI) - for demos and tests only.
+Running the check loop for A-1003 (max 3 attempts) with TAMPER mode ...
+
+--- Attempt 1 of 3 (v3, 0.0s): FAILED -> sending the errors back to the model
+    !! TAMPERED on purpose: C6 amount changed from 240,000.00 to 250,000.00
+    checks passed: 10, failed: 1 (numbers_match)
+    - [numbers_match] C6: Total wrong: report says 250,000.00 INR, actual 240,000.00 INR (sources
+      TXN-0305, TXN-0306, TXN-0307).
+
+--- Attempt 2 of 3 (fix-v1, 0.0s): PASSED
+    checks passed: 11, failed: 0
+
+======================================================================
+FINAL STATUS: PASSED - saved as a DRAFT for analyst review
+Report: RPT-0003   Attempts: 2
+Files: C:\Users\banty\OneDrive\Desktop\fraud-report-generator\runs\A-1003\20261203-110642
+
+Using the FAKE offline model (rules, not AI) - for demos and tests only.
+Running the check loop for A-1004 (max 3 attempts) with TAMPER mode ...
+
+--- Attempt 1 of 3 (v3, 0.0s): FAILED -> sending the errors back to the model
+    !! TAMPERED on purpose: C6 amount changed from 22,495.00 to 32,495.00
+    checks passed: 10, failed: 1 (numbers_match)
+    - [numbers_match] C6: Total wrong: report says 32,495.00 INR, actual 22,495.00 INR (sources
+      TXN-0404, TXN-0405, TXN-0406, TXN-0407, TXN-0408).
+
+--- Attempt 2 of 3 (fix-v1, 0.0s): PASSED
+    checks passed: 11, failed: 0
+
+======================================================================
+FINAL STATUS: PASSED - saved as a DRAFT for analyst review
+Report: RPT-0004   Attempts: 2
+Files: C:\Users\banty\OneDrive\Desktop\fraud-report-generator\runs\A-1004\20261203-110647
+
+Using the FAKE offline model (rules, not AI) - for demos and tests only.
+Running the check loop for A-1005 (max 3 attempts) with TAMPER mode ...
+
+--- Attempt 1 of 3 (v3, 0.0s): FAILED -> sending the errors back to the model
+    !! TAMPERED on purpose: C6 amount changed from 108,000.00 to 118,000.00
+    checks passed: 10, failed: 1 (numbers_match)
+    - [numbers_match] C6: Total wrong: report says 118,000.00 INR, actual 108,000.00 INR (sources
+      TXN-0502, TXN-0503, TXN-0504, TXN-0505, TXN-0507).
+
+--- Attempt 2 of 3 (fix-v1, 0.0s): PASSED
+    checks passed: 11, failed: 0
+
+======================================================================
+FINAL STATUS: PASSED - saved as a DRAFT for analyst review
+Report: RPT-0005   Attempts: 2
+Files: C:\Users\banty\OneDrive\Desktop\fraud-report-generator\runs\A-1005\20261203-110651
+
+Using the FAKE offline model (rules, not AI) - for demos and tests only.
+Running the check loop for A-1006 (max 3 attempts) with TAMPER mode ...
+
+--- Attempt 1 of 3 (v3, 0.0s): FAILED -> sending the errors back to the model
+    !! TAMPERED on purpose: C6 amount changed from 90,000.00 to 100,000.00
+    checks passed: 10, failed: 1 (numbers_match)
+    - [numbers_match] C6: Total wrong: report says 100,000.00 INR, actual 90,000.00 INR (sources
+      TXN-0604, TXN-0605, TXN-0606).
+
+--- Attempt 2 of 3 (fix-v1, 0.0s): PASSED
+    checks passed: 11, failed: 0
+
+======================================================================
+FINAL STATUS: PASSED - saved as a DRAFT for analyst review
+Report: RPT-0006   Attempts: 2
+Files: C:\Users\banty\OneDrive\Desktop\fraud-report-generator\runs\A-1006\20261203-110655
+
+Using the FAKE offline model (rules, not AI) - for demos and tests only.
+Running the check loop for A-1007 (max 3 attempts) with TAMPER mode ...
+
+--- Attempt 1 of 3 (v3, 0.0s): FAILED -> sending the errors back to the model
+    !! TAMPERED on purpose: C6 amount changed from 45,000.00 to 55,000.00
+    checks passed: 10, failed: 1 (numbers_match)
+    - [numbers_match] C6: Total wrong: report says 55,000.00 INR, actual 45,000.00 INR (sources
+      TXN-0705).
+
+--- Attempt 2 of 3 (fix-v1, 0.0s): PASSED
+    checks passed: 11, failed: 0
+
+======================================================================
+FINAL STATUS: PASSED - saved as a DRAFT for analyst review
+Report: RPT-0007   Attempts: 2
+Files: C:\Users\banty\OneDrive\Desktop\fraud-report-generator\runs\A-1007\20261203-110659
+
+Using the FAKE offline model (rules, not AI) - for demos and tests only.
+Running the check loop for A-1008 (max 3 attempts) with TAMPER mode ...
+
+--- Attempt 1 of 3 (v3, 0.0s): FAILED -> sending the errors back to the model
+    !! TAMPERED on purpose: C6 amount changed from 153,000.00 to 163,000.00
+    checks passed: 10, failed: 1 (numbers_match)
+    - [numbers_match] C6: Total wrong: report says 163,000.00 INR, actual 153,000.00 INR (sources
+      TXN-0804, TXN-0805).
+
+--- Attempt 2 of 3 (fix-v1, 0.0s): PASSED
+    checks passed: 11, failed: 0
+
+======================================================================
+FINAL STATUS: PASSED - saved as a DRAFT for analyst review
+Report: RPT-0008   Attempts: 2
+Files: C:\Users\banty\OneDrive\Desktop\fraud-report-generator\runs\A-1008\20261203-110704
+

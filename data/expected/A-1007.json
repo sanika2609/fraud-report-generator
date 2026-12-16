@@ -1,0 +1,26 @@
+{
+  "alert_id": "A-1007",
+  "case_kind": "broken",
+  "what_this_tests": "(b) MIS-TOTAL TRAP: an amount with paise, a reversal, and a USD payment among INR payments.",
+  "customer_id": "CUS-0007",
+  "customer_name": "Nikhil Bose",
+  "account_number": "999900770007",
+  "suspicious_txn_count": 5,
+  "suspicious_txn_ids": ["TXN-0703", "TXN-0704", "TXN-0705", "TXN-0706", "TXN-0707"],
+  "suspicious_totals": [
+    {"currency": "INR", "direction": "debit", "amount": 144999.50},
+    {"currency": "INR", "direction": "credit", "amount": 45000.00},
+    {"currency": "USD", "direction": "debit", "amount": 1200.00}
+  ],
+  "first_suspicious_txn_time": "2026-11-28T16:02:00",
+  "last_suspicious_txn_time": "2026-11-28T16:31:00",
+  "first_event_time": "2026-11-17T09:30:00",
+  "last_event_time": "2026-11-29T08:15:00",
+  "device_ids": ["DEV-0701", "DEV-0702"],
+  "earlier_alert_ids": [],
+  "notes": [
+    "TXN-0705 is a credit that reverses TXN-0704. Net INR money out = 144,999.50 - 45,000.00 = 99,999.50.",
+    "TXN-0706 is in USD and has an empty balance_after. USD must never be added to INR.",
+    "Wrong totals a careless report might give: 146,199.50 (USD added to INR), 145,000 (paise rounded), 99,999.50 given as the debit total (reversal mixed into the debits)."
+  ]
+}

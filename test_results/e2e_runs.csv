@@ -1,0 +1,5 @@
+run,case,report_id,status,attempts,first_draft_failed_checks,final_failed_checks,seconds,matched_expected,error,not_matched_fields
+E-1.1_A-1001,A-1001,RPT-0001,passed,3,"numbers_match, names_ids_match",-,124.2,True,,{}
+E-1.2_A-1001,A-1001,RPT-0002,passed,2,"numbers_match, names_ids_match",-,112.8,True,,{}
+E-1.3_A-1001,A-1001,RPT-0003,passed,2,"numbers_match, names_ids_match",-,123.7,True,,{}
+E-2.1_A-1002,A-1002,RPT-0004,passed,2,names_ids_match,-,142.3,True,,{}

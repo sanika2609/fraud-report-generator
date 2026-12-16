@@ -1,0 +1,63 @@
+{
+  "template_version": "v1",
+  "report_type": "full",
+  "description": "Full investigation report. Section design: docs/02-design.md, section 2.5.",
+  "sections": [
+    {
+      "section_id": "case_summary",
+      "title": "1. Case summary",
+      "written_by": "model",
+      "what_to_include": "Alert ID, alert type and reason, when it was raised, customer name and ID, account number, and a short overview (number of flagged transactions, total per currency and direction, time window)."
+    },
+    {
+      "section_id": "customer_profile_kyc",
+      "title": "2. Customer profile and KYC status",
+      "written_by": "model",
+      "what_to_include": "Name, date of birth, account type, account opening date, KYC status and last update date, ID document type (masked), risk category."
+    },
+    {
+      "section_id": "transaction_timeline",
+      "title": "3. Timeline of suspicious transactions",
+      "written_by": "model",
+      "what_to_include": "Each flagged transaction and the related account events (logins, password changes, new payees, limit changes) in time order, earliest first. Totals of flagged transactions per currency and direction."
+    },
+    {
+      "section_id": "device_ip_location",
+      "title": "4. Device, IP and location evidence",
+      "written_by": "model",
+      "what_to_include": "Devices used, new devices, IP addresses, cities and countries, failed logins or OTPs, and which login/access log each flagged debit is linked to (or that it is not available)."
+    },
+    {
+      "section_id": "aml_flags_earlier_alerts",
+      "title": "5. AML flags and earlier alerts",
+      "written_by": "model",
+      "what_to_include": "PEP flag, sanctions hit, AML risk category and notes, and earlier alerts for the same customer (ID, type, date only). If there are none, say so with a count claim of 0."
+    },
+    {
+      "section_id": "findings_risk_rating",
+      "title": "6. Findings and risk rating",
+      "written_by": "model suggests, analyst decides",
+      "what_to_include": "3 to 7 key findings, each a fact with source IDs. Describe what the evidence shows; never state the cause of the fraud as a fact. The suggested risk rating goes in the separate 'suggestions' block."
+    },
+    {
+      "section_id": "recommended_action",
+      "title": "7. Recommended action",
+      "written_by": "model suggests, analyst decides",
+      "what_to_include": "Given ONLY in the separate 'suggestions' block (one action from the fixed list), not as claims."
+    },
+    {
+      "section_id": "evidence_references",
+      "title": "8. Evidence references",
+      "written_by": "code",
+      "what_to_include": "Built automatically by code from all cited source IDs. The model must NOT write this section."
+    }
+  ],
+  "risk_ratings": ["low", "medium", "high"],
+  "recommended_actions": [
+    "Close: no suspicious activity confirmed",
+    "Continue monitoring the account",
+    "Contact the customer to confirm the activity",
+    "Restrict or freeze the account, pending review",
+    "Escalate to the AML/compliance team (possible suspicious transaction report)"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "row": {
+    "run": "b4_E-3.3_A-1003",
+    "case": "A-1003",
+    "report_id": "RPT-0011",
+    "status": "error",
+    "attempts": 1,
+    "first_draft_failed_checks": "-",
+    "final_failed_checks": "-",
+    "seconds": 183.5,
+    "matched_expected": false,
+    "fields": {
+      "flagged_count": "no final report",
+      "totals": "no final report",
+      "customer_name": "no final report",
+      "account_number": "no final report",
+      "device_ids": "no final report",
+      "first_suspicious_time": "no final report",
+      "last_suspicious_time": "no final report",
+      "no_forbidden_ids": "no final report"
+    },
+    "info": {},
+    "error": "The model did not answer within 180 seconds. Try again, or raise MODEL_TIMEOUT_SECONDS in .env."
+  },
+  "result": {
+    "status": "error",
+    "report_id": "RPT-0011",
+    "alert_id": "A-1003",
+    "attempts": [
+      {
+        "attempt_no": 1,
+        "result": "model_error",
+        "errors": [
+          {
+            "check": "model",
+            "claim_id": null,
+            "message": "The model did not answer within 180 seconds. Try again, or raise MODEL_TIMEOUT_SECONDS in .env."
+          }
+        ],
+        "failed_checks": [],
+        "checks_passed": null,
+        "checks_failed": null,
+        "duration_seconds": 180.125,
+        "prompt_version": "v3"
+      }
+    ],
+    "final_report": null,
+    "errors": [
+      {
+        "check": "model",
+        "claim_id": null,
+        "message": "The model did not answer within 180 seconds. Try again, or raise MODEL_TIMEOUT_SECONDS in .env."
+      }
+    ],
+    "failed_checks": [],
+    "run_dir": "C:\\Users\\banty\\OneDrive\\Desktop\\fraud-report-generator\\runs\\A-1003\\20261202-103302"
+  }
+}

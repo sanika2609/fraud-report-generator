@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% from "_generate.html" import generate_form, generate_extras with context %}
+{% block title %}Case {{ case.alert_id }}{% endblock %}
+{% block content %}
+{# Step 8A: the case page. Read-only: everything comes from collect_case() for THIS alert only. #}
+<p><a href="{{ url_for('alerts') }}">&larr; Back to Alerts</a></p>
+<div class="review-head">
+  <h1>Case {{ case.alert_id }} <small>{{ case.customer.full_name }}</small></h1>
+  <span class="badge badge-{{ case.alert.status }}">{{ case.alert.status }}</span>
+</div>
+<p class="hint">Read-only view of this alert's records. Nothing is generated on this page until an analyst
+clicks Generate report.</p>
+{# Step 8B: Generate only for open alerts (the server refuses the rest too). #}
+{% if case.alert.status not in GENERATE_ALERT_STATUSES %}
+  <p class="flash flash-warn">This alert is {{ case.alert.status }}. Reports are made only for open alerts.</p>
+{% elif current_user.role == 'analyst' %}{{ generate_form(case.alert_id, any_draft, back='case') }}{% endif %}
+
+<div class="review-grid">
+  <div class="pane">
+    <h2>Alert</h2>
+    <table class="grid small">
+      <tr><th>Alert ID</th><td>{{ case.alert.alert_id }}</td></tr>
+      <tr><th>Fraud type</th><td>{{ case.alert.alert_type }}</td></tr>
+      <tr><th>Reason</th><td>{{ case.alert.alert_reason }}</td></tr>
+      <tr><th>Risk score</th><td>{{ case.alert.risk_score }}</td></tr>
+      <tr><th>Raised</th><td>{{ case.alert.raised_at }}</td></tr>
+      <tr><th>Status</th><td>{{ case.alert.status }}</td></tr>
+      <tr><th>Source system</th><td>{{ case.alert.source_system }}</td></tr>
+    </table>
+
+    <h2>Customer</h2>
+    <table class="grid small">
+      <tr><th>Customer ID</th><td>{{ case.customer.customer_id }}</td></tr>
+      <tr><th>Name</th><td>{{ case.customer.full_name }}</td></tr>
+      <tr><th>Account</th><td>{{ case.customer.account_number }} ({{ case.customer.account_type }})</td></tr>
+      <tr><th>Account opened</th><td>{{ case.customer.account_opened_on }}</td></tr>
+    </table>
+
+    <h2>KYC / AML</h2>
+    <table class="grid small">
+      <tr><th>ID</th><th>Status</th><th>Last updated</th><th>Risk</th><th>PEP</th><th>Sanctions</th></tr>
+      {% for k in case.kyc_aml %}
+      <tr><td>{{ k.kyc_id }}</td><td>{{ k.kyc_status }}</td><td>{{ k.kyc_last_updated or 'data not available' }}</td>
+          <td>{{ k.risk_category }}</td><td>{{ 'yes' if k.pep_flag else 'no' }}</td><td>{{ 'yes' if k.sanctions_hit else 'no' }}</td></tr>
+      {% else %}<tr><td colspan="6" class="muted">data not available</td></tr>{% endfor %}
+    </table>
+  </div>
+
+  <div class="pane">
+    <h2>Flagged transactions <small>({{ case.transactions | length }})</small></h2>
+    <table class="grid small">
+      <tr><th>ID</th><th>Time</th><th>Direction</th><th class="num">Amount</th><th>Channel / counterparty</th></tr>
+      {% for t in case.transactions %}
+      <tr class="flagged"><td>{{ t.txn_id }}</td><td>{{ t.txn_time }}</td><td>{{ t.direction }}</td>
+          <td class="num">{{ '{:,.2f}'.format(t.amount) }} {{ t.currency }}</td>
+          <td>{{ t.channel }} {{ t.counterparty_name }}</td></tr>
+      {% else %}<tr><td colspan="5" class="muted">No flagged transactions.</td></tr>{% endfor %}
+    </table>
+
+    <h2>Timeline <small>(earliest first)</small></h2>
+    <table class="grid small">
+      <tr><th>Time</th><th>Source</th><th>Event</th><th>What happened</th></tr>
+      {% for e in timeline %}
+      <tr class="{{ 'flagged' if e.flagged }}"><td>{{ e.time }}</td><td>{{ e.source_id }}</td><td>{{ e.event_type }}</td>
+          <td>{{ e.description }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+<p><a href="{{ url_for('alerts') }}">&larr; Back to Alerts</a></p>
+{{ generate_extras(any_draft and current_user.role == 'analyst') }}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='generate.js') }}"></script>{% endblock %}

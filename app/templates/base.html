@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Fraud Report Generator{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="topbar">
+    <span class="brand">Fraud Report Generator <small>PoC - dummy data only</small></span>
+    {% if current_user %}
+      <a href="{{ url_for('alerts') }}">Alerts</a>
+      {# Step 8A: links by role. The pages also refuse the wrong role on the server. #}
+      {% if current_user.role in ('compliance_head', 'admin') %}<a href="{{ url_for('metrics') }}">Metrics</a>{% endif %}
+      {% if current_user.role == 'admin' %}<a href="{{ url_for('audit_log_page') }}">Audit log</a>{% endif %}
+      <span class="who">{{ current_user.full_name }} ({{ ROLES[current_user.role] }})</span>
+      <a href="{{ url_for('logout') }}">Log out</a>
+    {% endif %}
+  </nav>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for kind, message in messages %}
+        <div class="flash flash-{{ kind }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

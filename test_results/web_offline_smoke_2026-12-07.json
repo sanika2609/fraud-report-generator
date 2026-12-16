@@ -1,0 +1,57 @@
+[
+  {
+    "case": "A-1004",
+    "report_id": "RPT-0031",
+    "http": 200,
+    "status": "draft",
+    "attempts": 1,
+    "seconds": 4.2,
+    "matched_expected": true,
+    "not_matched": {},
+    "message": "Checks PASSED. The report is a DRAFT and needs your review and approval."
+  },
+  {
+    "case": "A-1005",
+    "report_id": "RPT-0032",
+    "http": 200,
+    "status": "draft",
+    "attempts": 1,
+    "seconds": 1.3,
+    "matched_expected": true,
+    "not_matched": {},
+    "message": "Checks PASSED. The report is a DRAFT and needs your review and approval."
+  },
+  {
+    "case": "A-1006",
+    "report_id": "RPT-0033",
+    "http": 200,
+    "status": "draft",
+    "attempts": 1,
+    "seconds": 1.3,
+    "matched_expected": true,
+    "not_matched": {},
+    "message": "Checks PASSED. The report is a DRAFT and needs your review and approval."
+  },
+  {
+    "case": "A-1007",
+    "report_id": "RPT-0034",
+    "http": 200,
+    "status": "draft",
+    "attempts": 1,
+    "seconds": 1.0,
+    "matched_expected": true,
+    "not_matched": {},
+    "message": "Checks PASSED. The report is a DRAFT and needs your review and approval."
+  },
+  {
+    "case": "A-1008",
+    "report_id": "RPT-0035",
+    "http": 200,
+    "status": "draft",
+    "attempts": 1,
+    "seconds": 1.1,
+    "matched_expected": true,
+    "not_matched": {},
+    "message": "Checks PASSED. The report is a DRAFT and needs your review and approval."
+  }
+]

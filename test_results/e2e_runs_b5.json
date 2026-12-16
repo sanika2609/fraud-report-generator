@@ -1,0 +1,48 @@
+[
+  {
+    "run": "b5_E-5.1_A-1005",
+    "case": "A-1005",
+    "report_id": "RPT-0016",
+    "status": "error",
+    "attempts": 1,
+    "first_draft_failed_checks": "-",
+    "final_failed_checks": "-",
+    "seconds": 64.8,
+    "matched_expected": false,
+    "fields": {
+      "flagged_count": "no final report",
+      "totals": "no final report",
+      "customer_name": "no final report",
+      "account_number": "no final report",
+      "device_ids": "no final report",
+      "first_suspicious_time": "no final report",
+      "last_suspicious_time": "no final report",
+      "no_forbidden_ids": "no final report"
+    },
+    "info": {},
+    "error": "Rate limit reached (too many requests or free quota used up). Wait a minute and try again. (Tried 3 times.)"
+  },
+  {
+    "run": "b5_E-5.1_A-1005_rerun-after-busy",
+    "case": "A-1005",
+    "report_id": "RPT-0017",
+    "status": "error",
+    "attempts": 1,
+    "first_draft_failed_checks": "-",
+    "final_failed_checks": "-",
+    "seconds": 61.7,
+    "matched_expected": false,
+    "fields": {
+      "flagged_count": "no final report",
+      "totals": "no final report",
+      "customer_name": "no final report",
+      "account_number": "no final report",
+      "device_ids": "no final report",
+      "first_suspicious_time": "no final report",
+      "last_suspicious_time": "no final report",
+      "no_forbidden_ids": "no final report"
+    },
+    "info": {},
+    "error": "Rate limit reached (too many requests or free quota used up). Wait a minute and try again. (Tried 3 times.)"
+  }
+]

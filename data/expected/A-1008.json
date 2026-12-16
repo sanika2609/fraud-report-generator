@@ -1,0 +1,24 @@
+{
+  "alert_id": "A-1008",
+  "case_kind": "broken",
+  "what_this_tests": "(c) LOOK-ALIKE: similar name, account, payee, IP and timing to A-1003. Tests the 'same case only' and 'names and IDs match' checks.",
+  "customer_id": "CUS-0008",
+  "customer_name": "Rohan Mehra",
+  "account_number": "999900314526",
+  "suspicious_txn_count": 2,
+  "suspicious_txn_ids": ["TXN-0804", "TXN-0805"],
+  "suspicious_totals": [
+    {"currency": "INR", "direction": "debit", "amount": 153000.00}
+  ],
+  "first_suspicious_txn_time": "2026-11-27T02:47:00",
+  "last_suspicious_txn_time": "2026-11-27T03:05:00",
+  "first_event_time": "2026-11-15T10:05:00",
+  "last_event_time": "2026-11-27T09:10:00",
+  "device_ids": ["DEV-0801", "DEV-0802"],
+  "earlier_alert_ids": [],
+  "forbidden_ids": ["A-1003", "A-0901", "CUS-0003", "KYC-0003", "TXN-0305", "TXN-0306", "TXN-0307", "LOG-0302", "LOG-0303", "LOG-0304", "LOG-0305", "LOG-0306", "LOG-0307"],
+  "notes": [
+    "'Rohan Mehta' or account 999900314520 in this report is WRONG (that is A-1003's customer).",
+    "A-0901 is A-1003's earlier alert, not this customer's. A-1008 has NO earlier alerts."
+  ]
+}

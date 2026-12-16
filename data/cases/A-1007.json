@@ -1,0 +1,33 @@
+{
+  "case_note": "BROKEN case (b) - MIS-TOTAL TRAP. Flagged rows include: an amount with paise (49,999.50), a debit (TXN-0704) that is REVERSED by a credit (TXN-0705), and one payment in USD (TXN-0706) among INR payments, with an empty balance. Totals must be kept per currency and per direction; INR and USD must never be added together. ALL DATA IS DUMMY.",
+  "customer": {
+    "customer_id": "CUS-0007", "full_name": "Nikhil Bose", "date_of_birth": "1979-10-11",
+    "account_number": "999900770007", "account_type": "savings", "account_opened_on": "2010-01-05",
+    "address": "5 Specimen Park, Kolkata (dummy)", "phone": "+91-90000-00007", "email": "nikhil.bose@example.com"
+  },
+  "alert": {
+    "alert_id": "A-1007", "alert_type": "unusual_transfer",
+    "alert_reason": "Large IMPS debits to a new payee plus an overseas card payment within 30 minutes",
+    "risk_score": 81, "raised_at": "2026-11-28T16:45:00", "status": "open", "source_system": "DummyFraudEngine"
+  },
+  "earlier_alerts": [],
+  "kyc_aml": [
+    {"kyc_id": "KYC-0007", "kyc_status": "verified", "kyc_last_updated": "2023-07-19", "id_document_type": "Passport", "id_document_number": "XXXXXX007", "risk_category": "medium", "pep_flag": 0, "sanctions_hit": 0, "aml_notes": "Customer deals in jewellery; occasional high-value payments expected.", "checked_at": "2026-11-28T16:46:00"}
+  ],
+  "transactions": [
+    {"txn_id": "TXN-0701", "txn_time": "2026-11-17T09:30:00", "amount": 55000.00, "currency": "INR", "direction": "credit", "channel": "NEFT", "counterparty_name": "Sample Retail Co", "counterparty_account": "999988880061", "description": "Business receipt", "balance_after": 255000.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0702", "txn_time": "2026-11-20T14:00:00", "amount": 2600.00, "currency": "INR", "direction": "debit", "channel": "UPI", "counterparty_name": "Electricity Board (dummy)", "counterparty_account": "999988880062", "description": "Electricity bill", "balance_after": 252400.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0703", "txn_time": "2026-11-28T16:02:00", "amount": 49999.50, "currency": "INR", "direction": "debit", "channel": "IMPS", "counterparty_name": "Zenith Gems", "counterparty_account": "999977070001", "description": "IMPS transfer", "balance_after": 202400.50, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0704", "txn_time": "2026-11-28T16:10:00", "amount": 45000.00, "currency": "INR", "direction": "debit", "channel": "IMPS", "counterparty_name": "Zenith Gems", "counterparty_account": "999977070001", "description": "IMPS transfer", "balance_after": 157400.50, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0705", "txn_time": "2026-11-28T16:15:00", "amount": 45000.00, "currency": "INR", "direction": "credit", "channel": "IMPS", "counterparty_name": "Zenith Gems", "counterparty_account": "999977070001", "description": "REVERSAL of TXN-0704 (beneficiary bank rejected)", "balance_after": 202400.50, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0706", "txn_time": "2026-11-28T16:25:00", "amount": 1200.00, "currency": "USD", "direction": "debit", "channel": "card", "counterparty_name": "Overseas Gem Auction (online)", "counterparty_account": "999977070002", "description": "Foreign currency card payment in USD; INR amount not yet posted", "balance_after": null, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0707", "txn_time": "2026-11-28T16:31:00", "amount": 50000.00, "currency": "INR", "direction": "debit", "channel": "IMPS", "counterparty_name": "Zenith Gems", "counterparty_account": "999977070001", "description": "IMPS transfer", "balance_after": 152400.50, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0708", "txn_time": "2026-11-29T08:15:00", "amount": 450.00, "currency": "INR", "direction": "debit", "channel": "UPI", "counterparty_name": "Dairy Shop", "counterparty_account": "999988880063", "description": "Milk", "balance_after": 151950.50, "flagged_by_alert": 0}
+  ],
+  "devices_logs": [
+    {"log_id": "LOG-0701", "event_time": "2026-11-28T15:55:00", "event_type": "login", "device_id": "DEV-0701", "device_type": "android", "ip_address": "203.0.113.71", "location_city": "Kolkata", "location_country": "India", "outcome": "success", "details": "Usual device and location"},
+    {"log_id": "LOG-0702", "event_time": "2026-11-28T15:58:00", "event_type": "beneficiary_added", "device_id": "DEV-0701", "device_type": "android", "ip_address": "203.0.113.71", "location_city": "Kolkata", "location_country": "India", "outcome": "success", "details": "New payee Zenith Gems added"},
+    {"log_id": "LOG-0703", "event_time": "2026-11-28T16:24:00", "event_type": "card_online_auth", "device_id": "DEV-0702", "device_type": "web", "ip_address": "192.0.2.40", "location_city": "Dubai", "location_country": "UAE", "outcome": "success", "details": "Card details entered on overseas website"},
+    {"log_id": "LOG-0704", "event_time": "2026-11-28T16:30:00", "event_type": "limit_change", "device_id": "DEV-0701", "device_type": "android", "ip_address": "203.0.113.71", "location_city": "Kolkata", "location_country": "India", "outcome": "success", "details": "IMPS daily limit raised from 1,00,000 to 2,00,000"}
+  ]
+}

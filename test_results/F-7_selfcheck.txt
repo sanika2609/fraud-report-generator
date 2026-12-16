@@ -1,0 +1,10 @@
+﻿A-1001 correct report: matched
+A-1002 correct report: matched
+A-1003 correct report: matched
+A-1004 correct report: matched
+A-1005 correct report: matched
+A-1006 correct report: matched
+A-1007 correct report: matched
+A-1008 correct report: matched
+wrong count (5 instead of 4) -> WRONG: report [4, 5], expected 4
+count of only 3 of the 4 flagged -> ok

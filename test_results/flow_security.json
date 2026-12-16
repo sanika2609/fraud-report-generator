@@ -1,0 +1,97 @@
+[
+  {
+    "id": "S-1",
+    "result": "PASS",
+    "detail": "4 pages + 1 action redirect to login"
+  },
+  {
+    "id": "A-1",
+    "result": "PASS",
+    "detail": "alert list shown after login (status 200)"
+  },
+  {
+    "id": "S-2",
+    "result": "PASS",
+    "detail": "analyst gets 403 on /metrics"
+  },
+  {
+    "id": "A-2",
+    "result": "PASS",
+    "detail": "RPT-0009: status draft, 1 loop run(s), message: 'Checks PASSED. The report is a DRAFT and needs your review and approval.'"
+  },
+  {
+    "id": "A-3",
+    "result": "PASS",
+    "detail": "45 source-ID chips, evidence panel, DRAFT banner"
+  },
+  {
+    "id": "A-4",
+    "result": "PASS",
+    "detail": "feedback row saved (before 332 chars / after), version 2, status in_review, notice shown"
+  },
+  {
+    "id": "A-5",
+    "result": "PASS",
+    "detail": "wrong figure flagged in one edit; the correct edit (A-4) shows no problems"
+  },
+  {
+    "id": "A-6",
+    "result": "PASS",
+    "detail": "reject without reason refused; with reason -> rejected + feedback row"
+  },
+  {
+    "id": "A-7",
+    "result": "PASS",
+    "detail": "RPT-0010: approved by analyst1 at 2026-12-03T16:01:47"
+  },
+  {
+    "id": "A-8",
+    "result": "PASS",
+    "detail": "RPT-0011_A-1005_full_DRAFT.pdf: 2 page(s), DRAFT on 2; RPT-0011_A-1005_short_DRAFT.pdf: 2 page(s), DRAFT on 2; RPT-0011_A-1005_full_DRAFT.docx: DRAFT in header = True; RPT-0011_A-1005_short_DRAFT.docx: DRAFT in header = True; RPT-0010_A-1004_full.pdf: 2 page(s), DRAFT on 0; RPT-0010_A-1004_short.pdf: 2 page(s), DRAFT on 0; RPT-0010_A-1004_full.docx: DRAFT in header = False; RPT-0010_A-1004_short.docx: DRAFT in header = False"
+  },
+  {
+    "id": "A-9",
+    "result": "PASS",
+    "detail": "RPT-0010: filed at 2026-12-03T16:01:52"
+  },
+  {
+    "id": "A-10",
+    "result": "PASS",
+    "detail": "18 audit rows; all 8 action types present; users ['analyst1']"
+  },
+  {
+    "id": "S-3",
+    "result": "PASS",
+    "detail": "10 unapproved reports exported; DRAFT on every page"
+  },
+  {
+    "id": "S-4",
+    "result": "PASS",
+    "detail": "1 approved/filed report(s), each with an analyst's approve_report audit entry; 'approved' is set only in ['app\\\\web.py']"
+  },
+  {
+    "id": "S-5",
+    "result": "PASS",
+    "detail": "checked every report's review page for other customers' names/accounts and forbidden IDs"
+  },
+  {
+    "id": "S-7",
+    "result": "PASS",
+    "detail": "missing token -> 400, wrong token -> 400"
+  },
+  {
+    "id": "S-8",
+    "result": "PASS",
+    "detail": "approve -> [('compliance1', 403), ('admin1', 403)]; metrics -> [('compliance1', 200), ('admin1', 200)]"
+  },
+  {
+    "id": "S-6",
+    "result": "PASS",
+    "detail": "704 files scanned (incl. runs/ and test_results/) for the real key value (configured: True) and 2 key formats; found in none; .env in .gitignore = True; git repository exists = False (so 'not in git' is N/A)"
+  },
+  {
+    "id": "G-2",
+    "result": "PASS",
+    "detail": "message: 'Gemini rejected the API key. Check GEMINI_API_KEY in .env.'"
+  }
+]

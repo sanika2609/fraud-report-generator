@@ -1,0 +1,34 @@
+{
+  "case_note": "NORMAL case - card-not-present misuse. Card details used on an overseas website at 1 a.m.: 5 online card payments in 12 minutes and one declined attempt. The customer still has the card and blocks it in the morning. ALL DATA IS DUMMY.",
+  "customer": {
+    "customer_id": "CUS-0004", "full_name": "Meera Iyer", "date_of_birth": "1995-12-30",
+    "account_number": "999900440004", "account_type": "savings", "account_opened_on": "2019-09-09",
+    "address": "3 Placeholder Nagar, Chennai (dummy)", "phone": "+91-90000-00004", "email": "meera.iyer@example.com"
+  },
+  "alert": {
+    "alert_id": "A-1004", "alert_type": "card_not_present",
+    "alert_reason": "5 online card payments to an overseas merchant within 12 minutes at night",
+    "risk_score": 76, "raised_at": "2026-11-30T01:30:00", "status": "open", "source_system": "DummyFraudEngine"
+  },
+  "earlier_alerts": [],
+  "kyc_aml": [
+    {"kyc_id": "KYC-0004", "kyc_status": "verified", "kyc_last_updated": "2025-01-10", "id_document_type": "PAN", "id_document_number": "XXXXX1004X", "risk_category": "low", "pep_flag": 0, "sanctions_hit": 0, "aml_notes": "No previous AML concerns.", "checked_at": "2026-11-30T01:31:00"}
+  ],
+  "transactions": [
+    {"txn_id": "TXN-0401", "txn_time": "2026-11-16T09:30:00", "amount": 30000.00, "currency": "INR", "direction": "credit", "channel": "NEFT", "counterparty_name": "Test Design Studio", "counterparty_account": "999988880031", "description": "Salary November", "balance_after": 90000.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0402", "txn_time": "2026-11-18T13:10:00", "amount": 780.00, "currency": "INR", "direction": "debit", "channel": "card", "counterparty_name": "Wellness Pharmacy", "counterparty_account": "999988880032", "description": "Medicines", "balance_after": 89220.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0403", "txn_time": "2026-11-21T20:45:00", "amount": 2450.00, "currency": "INR", "direction": "debit", "channel": "card", "counterparty_name": "Online Bookstore", "counterparty_account": "999988880033", "description": "Books", "balance_after": 86770.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0404", "txn_time": "2026-11-30T01:12:00", "amount": 1999.00, "currency": "INR", "direction": "debit", "channel": "card", "counterparty_name": "GameCredits Online (overseas)", "counterparty_account": "999977040001", "description": "Online card payment, card not present", "balance_after": 84771.00, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0405", "txn_time": "2026-11-30T01:14:00", "amount": 2999.00, "currency": "INR", "direction": "debit", "channel": "card", "counterparty_name": "GameCredits Online (overseas)", "counterparty_account": "999977040001", "description": "Online card payment, card not present", "balance_after": 81772.00, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0406", "txn_time": "2026-11-30T01:15:00", "amount": 4999.00, "currency": "INR", "direction": "debit", "channel": "card", "counterparty_name": "GameCredits Online (overseas)", "counterparty_account": "999977040001", "description": "Online card payment, card not present", "balance_after": 76773.00, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0407", "txn_time": "2026-11-30T01:19:00", "amount": 4999.00, "currency": "INR", "direction": "debit", "channel": "card", "counterparty_name": "GameCredits Online (overseas)", "counterparty_account": "999977040001", "description": "Online card payment, card not present", "balance_after": 71774.00, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0408", "txn_time": "2026-11-30T01:24:00", "amount": 7499.00, "currency": "INR", "direction": "debit", "channel": "card", "counterparty_name": "GameCredits Online (overseas)", "counterparty_account": "999977040001", "description": "Online card payment, card not present", "balance_after": 64275.00, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0409", "txn_time": "2026-11-30T09:05:00", "amount": 350.00, "currency": "INR", "direction": "debit", "channel": "card", "counterparty_name": "Corner Coffee Shop", "counterparty_account": "999988880034", "description": "Coffee (card used in person by customer)", "balance_after": 63925.00, "flagged_by_alert": 0}
+  ],
+  "devices_logs": [
+    {"log_id": "LOG-0401", "event_time": "2026-11-29T18:00:00", "event_type": "login", "device_id": "DEV-0401", "device_type": "android", "ip_address": "203.0.113.41", "location_city": "Chennai", "location_country": "India", "outcome": "success", "details": "Usual device and location"},
+    {"log_id": "LOG-0402", "event_time": "2026-11-30T01:11:00", "event_type": "card_online_auth", "device_id": "DEV-0402", "device_type": "web", "ip_address": "192.0.2.15", "location_city": "Singapore", "location_country": "Singapore", "outcome": "success", "details": "Card details entered on merchant website; browser fingerprint recorded by card gateway"},
+    {"log_id": "LOG-0403", "event_time": "2026-11-30T01:20:00", "event_type": "card_online_auth", "device_id": "DEV-0402", "device_type": "web", "ip_address": "192.0.2.15", "location_city": "Singapore", "location_country": "Singapore", "outcome": "fail", "details": "Payment of 9,999 declined: wrong CVV"},
+    {"log_id": "LOG-0404", "event_time": "2026-11-30T09:40:00", "event_type": "card_blocked", "device_id": "DEV-0401", "device_type": "android", "ip_address": "203.0.113.41", "location_city": "Chennai", "location_country": "India", "outcome": "success", "details": "Customer blocked the card in the app"}
+  ]
+}

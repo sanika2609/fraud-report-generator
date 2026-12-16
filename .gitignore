@@ -1,0 +1,23 @@
+# Files Git must never save.
+
+# Secrets: your API key lives here.
+.env
+
+# The virtual environment (re-created with: python -m venv .venv)
+.venv/
+
+# The database (re-created with: python app/load_dummy_data.py)
+data/fraud_poc.db
+
+# Saved model runs (may hold full case data)
+runs/
+
+# Old copies of the database, made before clean-ups (hold users and the audit log)
+data/backups/
+
+# The ChromaDB vector store (re-created with: python app/ingest_knowledge.py)
+data/chroma/
+
+# Python's own cache files
+__pycache__/
+.pytest_cache/

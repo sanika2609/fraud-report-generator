@@ -1,0 +1,18 @@
+{
+  "note_version": "v1",
+  "title": "Investigation Note (short version)",
+  "description": "Rules for the 2-page note. It only PICKS lines from the full report's current text - it never writes new facts. Sections the analyst edited are kept in full (the analyst's words are never cut). Used by app/short_note.py.",
+  "max_pages": 2,
+  "sections": {
+    "case_summary":             {"rule": "all"},
+    "customer_profile_kyc":     {"rule": "first", "max_lines": 4},
+    "transaction_timeline":     {"rule": "key_events", "max_lines": 10},
+    "device_ip_location":       {"rule": "unusual", "max_lines": 6},
+    "aml_flags_earlier_alerts": {"rule": "first", "max_lines": 4},
+    "findings_risk_rating":     {"rule": "first", "max_lines": 3, "also_keep_lines_containing": ["Suggested risk rating"]},
+    "recommended_action":       {"rule": "all"},
+    "evidence_references":      {"rule": "ids_only"}
+  },
+  "key_event_types": ["password_change", "password_reset", "email_change", "beneficiary_added", "limit_change",
+                      "upi_pin_reset", "card_online_auth", "atm_card_used", "card_blocked", "customer_report"]
+}

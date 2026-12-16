@@ -1,0 +1,36 @@
+{
+  "case_note": "NORMAL case - stolen phone. Phone stolen in Mumbai; thief gets past the app PIN, resets the UPI PIN with an OTP on the same phone and sends 4 fast UPI payments. ALL DATA IS DUMMY.",
+  "customer": {
+    "customer_id": "CUS-0001", "full_name": "Asha Verma", "date_of_birth": "1990-04-12",
+    "account_number": "999900110001", "account_type": "savings", "account_opened_on": "2016-07-01",
+    "address": "12 Test Street, Pune (dummy)", "phone": "+91-90000-00001", "email": "asha.verma@example.com"
+  },
+  "alert": {
+    "alert_id": "A-1001", "alert_type": "stolen_phone",
+    "alert_reason": "4 UPI debits in 19 minutes right after a UPI PIN reset, from a new location",
+    "risk_score": 88, "raised_at": "2026-11-28T09:50:00", "status": "open", "source_system": "DummyFraudEngine"
+  },
+  "earlier_alerts": [],
+  "kyc_aml": [
+    {"kyc_id": "KYC-0001", "kyc_status": "verified", "kyc_last_updated": "2025-03-15", "id_document_type": "PAN", "id_document_number": "XXXXX1001X", "risk_category": "low", "pep_flag": 0, "sanctions_hit": 0, "aml_notes": "No previous AML concerns.", "checked_at": "2026-11-28T09:51:00"}
+  ],
+  "transactions": [
+    {"txn_id": "TXN-0101", "txn_time": "2026-11-20T10:15:00", "amount": 45000.00, "currency": "INR", "direction": "credit", "channel": "NEFT", "counterparty_name": "Dummy Employer Pvt Ltd", "counterparty_account": "999988880001", "description": "Salary November", "balance_after": 165000.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0102", "txn_time": "2026-11-21T19:42:00", "amount": 1250.00, "currency": "INR", "direction": "debit", "channel": "UPI", "counterparty_name": "Fresh Grocery Mart", "counterparty_account": "999988880002", "description": "Groceries", "balance_after": 163750.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0103", "txn_time": "2026-11-23T13:05:00", "amount": 3400.00, "currency": "INR", "direction": "debit", "channel": "card", "counterparty_name": "City Fuel Station", "counterparty_account": "999988880003", "description": "Fuel", "balance_after": 160350.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0104", "txn_time": "2026-11-25T20:10:00", "amount": 899.00, "currency": "INR", "direction": "debit", "channel": "UPI", "counterparty_name": "StreamBox Subscriptions", "counterparty_account": "999988880004", "description": "Monthly subscription", "balance_after": 159451.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0105", "txn_time": "2026-11-28T09:25:00", "amount": 20000.00, "currency": "INR", "direction": "debit", "channel": "UPI", "counterparty_name": "Kiran Traders", "counterparty_account": "999977010001", "description": "UPI payment", "balance_after": 139451.00, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0106", "txn_time": "2026-11-28T09:31:00", "amount": 15000.00, "currency": "INR", "direction": "debit", "channel": "UPI", "counterparty_name": "Kiran Traders", "counterparty_account": "999977010001", "description": "UPI payment", "balance_after": 124451.00, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0107", "txn_time": "2026-11-28T09:38:00", "amount": 9999.00, "currency": "INR", "direction": "debit", "channel": "UPI", "counterparty_name": "QuickPay Wallet Topup", "counterparty_account": "999977010002", "description": "Wallet top-up", "balance_after": 114452.00, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0108", "txn_time": "2026-11-28T09:44:00", "amount": 4500.00, "currency": "INR", "direction": "debit", "channel": "UPI", "counterparty_name": "QuickPay Wallet Topup", "counterparty_account": "999977010002", "description": "Wallet top-up", "balance_after": 109952.00, "flagged_by_alert": 1}
+  ],
+  "devices_logs": [
+    {"log_id": "LOG-0101", "event_time": "2026-11-27T21:30:00", "event_type": "login", "device_id": "DEV-0101", "device_type": "android", "ip_address": "203.0.113.10", "location_city": "Pune", "location_country": "India", "outcome": "success", "details": "Usual device and location"},
+    {"log_id": "LOG-0102", "event_time": "2026-11-28T08:52:00", "event_type": "login", "device_id": "DEV-0101", "device_type": "android", "ip_address": "198.51.100.23", "location_city": "Mumbai", "location_country": "India", "outcome": "fail", "details": "Wrong app PIN"},
+    {"log_id": "LOG-0103", "event_time": "2026-11-28T08:53:00", "event_type": "login", "device_id": "DEV-0101", "device_type": "android", "ip_address": "198.51.100.23", "location_city": "Mumbai", "location_country": "India", "outcome": "fail", "details": "Wrong app PIN (2nd attempt)"},
+    {"log_id": "LOG-0104", "event_time": "2026-11-28T09:05:00", "event_type": "upi_pin_reset", "device_id": "DEV-0101", "device_type": "android", "ip_address": "198.51.100.23", "location_city": "Mumbai", "location_country": "India", "outcome": "success", "details": "UPI PIN reset using OTP received on the same phone"},
+    {"log_id": "LOG-0105", "event_time": "2026-11-28T09:08:00", "event_type": "login", "device_id": "DEV-0101", "device_type": "android", "ip_address": "198.51.100.23", "location_city": "Mumbai", "location_country": "India", "outcome": "success", "details": "Login via OTP fallback"},
+    {"log_id": "LOG-0106", "event_time": "2026-11-28T09:20:00", "event_type": "beneficiary_added", "device_id": "DEV-0101", "device_type": "android", "ip_address": "198.51.100.23", "location_city": "Mumbai", "location_country": "India", "outcome": "success", "details": "New payee Kiran Traders added"},
+    {"log_id": "LOG-0107", "event_time": "2026-11-28T10:30:00", "event_type": "customer_report", "device_id": "DEV-0102", "device_type": "web", "ip_address": "203.0.113.45", "location_city": "Pune", "location_country": "India", "outcome": "success", "details": "Customer reported phone stolen, using a friend's laptop"}
+  ]
+}

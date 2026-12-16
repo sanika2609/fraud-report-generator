@@ -1,0 +1,67 @@
+{#
+  report_full_v1.html - the LAYOUT of the full investigation report.
+  Change how the report looks here; no Python code needs to change.
+  Filled in by app/renderer.py. Variables: report, sections, alert, customer, is_draft.
+#}
+<article class="report">
+  {% if is_draft %}
+  <div class="draft-mark">DRAFT - NOT APPROVED</div>
+  {% endif %}
+
+  <header class="report-head">
+    <h1>Fraud Investigation Report</h1>
+    <table class="report-meta">
+      <tr><th>Alert</th><td>{{ alert.alert_id }} ({{ alert.alert_type }})</td>
+          <th>Report</th><td>{{ report.report_id }} v{{ report.version }}</td></tr>
+      <tr><th>Customer</th><td>{{ customer.full_name }} ({{ customer.customer_id }})</td>
+          <th>Status</th><td>{{ report.status }}</td></tr>
+      <tr><th>Account</th><td>{{ customer.account_number }}</td>
+          <th>Generated</th><td>{{ report.created_at }}</td></tr>
+    </table>
+  </header>
+
+  {% for section in sections %}
+  <section class="report-section" id="section-{{ section.section_id }}">
+    <h2>{{ section.title }}</h2>
+
+    {% if section.edited %}
+    <p class="edit-notice">
+      Edited by {{ section.edited_by }} on {{ section.edited_at }}. This is the analyst's own text and is
+      <strong>not re-checked by the tally checks</strong>.
+      {% if section.recheck %}
+        Text check on {{ section.recheck.checked_at }}:
+        {% if section.recheck.problems %}
+          <strong>{{ section.recheck.problems | length }} problem(s)</strong>
+          <ul>{% for p in section.recheck.problems %}<li>{{ p }}</li>{% endfor %}</ul>
+        {% else %}
+          no problems found in the figures, dates, IDs and names.
+        {% endif %}
+      {% endif %}
+    </p>
+    {% endif %}
+
+    {% for statement in section.statements %}
+    <p class="statement">
+      {{ statement.text }}
+      {% for sid in statement.ids %}<button type="button" class="chip" data-id="{{ sid }}">{{ sid }}</button>{% endfor %}
+    </p>
+    {% endfor %}
+
+    {% if section.section_id == "findings_risk_rating" and report.final_risk_rating %}
+    <p class="decision">Analyst decision - risk rating: <strong>{{ report.final_risk_rating }}</strong></p>
+    {% endif %}
+    {% if section.section_id == "recommended_action" and report.final_action %}
+    <p class="decision">Analyst decision - action: <strong>{{ report.final_action }}</strong></p>
+    {% endif %}
+  </section>
+  {% endfor %}
+
+  <footer class="report-foot">
+    {% if report.approved_by %}
+      Approved by {{ report.approved_by }} on {{ report.approved_at }}.
+      {% if report.filed_at %} Filed on {{ report.filed_at }}.{% endif %}
+    {% else %}
+      Not approved. Nothing in this draft may be filed until an analyst approves it.
+    {% endif %}
+  </footer>
+</article>

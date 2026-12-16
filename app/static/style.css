@@ -1,0 +1,103 @@
+/* style.css - plain styling for the analyst screens. */
+:root {
+  --ink: #1f2933; --muted: #6b7785; --line: #d9dee4; --bg: #f5f7f9; --card: #ffffff;
+  --blue: #1f5fbf; --red: #b42318; --red-bg: #fdecea; --amber-bg: #fff6e0; --green-bg: #e7f6ec;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, Segoe UI, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+main { padding: 16px 24px; max-width: 1500px; margin: 0 auto; }
+h1 { font-size: 1.5rem; margin: 0.4rem 0 0.8rem; }
+h2 { font-size: 1.15rem; margin: 1rem 0 0.4rem; }
+h3 { font-size: 1rem; margin: 1rem 0 0.3rem; }
+small, .muted, .hint { color: var(--muted); }
+code { background: #eef1f4; padding: 0 4px; border-radius: 3px; }
+
+.topbar { display: flex; gap: 18px; align-items: center; padding: 10px 24px; background: #17324d; color: #fff; }
+.topbar a { color: #fff; }
+.topbar .brand { font-weight: 600; margin-right: auto; }
+.topbar small { color: #b8c7d6; font-weight: normal; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; margin: 12px 0; }
+.login { max-width: 380px; margin: 60px auto; }
+label { display: block; margin: 8px 0; font-weight: 500; }
+label.check { font-weight: normal; }
+input, select, textarea { display: block; width: 100%; margin-top: 3px; padding: 7px; font: inherit;
+  border: 1px solid var(--line); border-radius: 5px; }
+label.check input { display: inline; width: auto; }
+.btn { padding: 7px 14px; border: 1px solid var(--blue); background: #fff; color: var(--blue); border-radius: 5px;
+  cursor: pointer; font: inherit; }
+.btn.primary { background: var(--blue); color: #fff; }
+.btn.danger { border-color: var(--red); color: var(--red); }
+.btn:disabled { opacity: 0.5; cursor: wait; }
+
+.flash { padding: 10px 14px; border-radius: 6px; margin: 8px 0; border: 1px solid var(--line); }
+.flash-ok { background: var(--green-bg); }
+.flash-warn { background: var(--amber-bg); }
+.flash-error { background: var(--red-bg); color: var(--red); }
+
+.grid { width: 100%; border-collapse: collapse; background: var(--card); }
+.grid th, .grid td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.grid.small { font-size: 13px; }
+.grid .num { text-align: right; white-space: nowrap; }
+tr.flagged { background: #fff8ec; }
+tr.highlight { background: #dbe9ff !important; outline: 2px solid var(--blue); }
+
+.badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; background: #e6eaee; }
+.badge-draft, .badge-in_review { background: var(--amber-bg); }
+.badge-needs_manual_attention, .badge-error, .badge-rejected { background: var(--red-bg); color: var(--red); }
+.badge-approved, .badge-filed { background: var(--green-bg); }
+
+.review-head { display: flex; align-items: center; gap: 12px; }
+.warning-box { background: var(--red-bg); border: 2px solid var(--red); border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.review-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+.pane { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px;
+  max-height: 80vh; overflow: auto; }
+.evidence h2 { margin-top: 0; }
+.record-detail { position: sticky; top: 0; white-space: pre-wrap; font: 12px/1.4 Consolas, monospace;
+  background: #f0f4fa; border: 1px solid var(--line); border-radius: 6px; padding: 8px; z-index: 1; }
+.record-detail.not-found { background: var(--red-bg); color: var(--red); }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* The report itself (layout in report_template/report_full_v1.html) */
+.report .draft-mark { text-align: center; font-weight: 700; letter-spacing: 2px; color: var(--red);
+  border: 2px dashed var(--red); padding: 6px; margin-bottom: 10px; }
+.report-meta th { text-align: left; padding-right: 8px; color: var(--muted); font-weight: 500; }
+.report-meta td { padding-right: 24px; }
+.report-section { border-top: 1px solid var(--line); }
+.statement { margin: 6px 0; }
+.chip { font: 11px/1.6 Consolas, monospace; padding: 0 6px; margin-left: 4px; border: 1px solid #9db7e0;
+  background: #eef4ff; color: var(--blue); border-radius: 10px; cursor: pointer; }
+.edit-notice { background: var(--amber-bg); border-left: 4px solid #d49a00; padding: 6px 10px; }
+.decision { background: var(--green-bg); padding: 4px 8px; }
+.report-foot { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 8px; color: var(--muted); }
+
+/* Metrics page (Step 8) */
+.metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 16px; }
+.metric-grid.two { grid-template-columns: 1fr 1fr; }
+.metric h2 { margin-top: 0; }
+.big { font-size: 1.8rem; font-weight: 600; margin: 4px 0; }
+.explain { color: var(--muted); font-size: 13px; margin-bottom: 0; }
+.nodata { color: var(--muted); font-style: italic; font-weight: normal; font-size: 1rem; }
+.bar { display: inline-block; width: 160px; height: 10px; background: #eef1f4; border-radius: 5px; }
+.bar span { display: block; height: 100%; background: var(--blue); border-radius: 5px; }
+.export-links { margin: 4px 0 8px; }
+
+@media (max-width: 900px) { .review-grid, .actions, .metric-grid, .metric-grid.two { grid-template-columns: 1fr; } }
+
+/* Fix F-19: tries that failed to generate are folded under the working reports */
+.failed-tries { margin-top: 4px; font-size: 0.9em; }
+.failed-tries summary { cursor: pointer; color: var(--muted); }
+
+/* Step 8C: one line under a report badge saying why it was rejected / needs attention / failed */
+.report-reason { font-size: 0.85em; color: var(--red); margin: 2px 0 4px; max-width: 34em; }
+
+/* Step 8A: search and filters on the alert list */
+.filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; margin: 12px 0 4px; }
+.filters label { display: flex; flex-direction: column; font-size: 0.9em; gap: 4px; }
+.filters input, .filters select { font-size: 16px; padding: 6px 8px; min-width: 12em; }
+
+/* Step 8A: the "a draft already exists" question */
+dialog.confirm { max-width: 26em; border: 1px solid #999; border-radius: 8px; padding: 18px 20px; }
+dialog.confirm::backdrop { background: rgba(0, 0, 0, 0.35); }
+.dialog-buttons { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; }
+.btn:disabled { opacity: 0.55; cursor: wait; }

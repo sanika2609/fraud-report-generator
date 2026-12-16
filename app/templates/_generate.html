@@ -1,0 +1,27 @@
+{#
+  _generate.html - the "Generate report" button, shared by the alert list and the case page (Step 8A).
+  generate_form(): one button. generate_extras(): the "draft already exists" question and the
+  "Generating..." message, once per page. The behaviour is in static/generate.js.
+#}
+{% macro generate_form(alert_id, has_draft, back='') %}
+<form method="post" action="{{ url_for('generate', alert_id=alert_id) }}" class="generate-form"
+      {% if has_draft %}data-confirm="yes"{% endif %}>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% if back %}<input type="hidden" name="back" value="{{ back }}">{% endif %}
+  <button type="submit" class="btn">Generate report</button>
+</form>
+{% endmacro %}
+
+{% macro generate_extras(any_draft) %}
+{% if any_draft %}
+<dialog id="confirm-generate" class="confirm">
+  <p>A draft already exists for this alert. Generate a new one?</p>
+  <p class="hint">The old drafts are kept; the newest is shown first.</p>
+  <div class="dialog-buttons">
+    <button type="button" class="btn" data-answer="cancel">Cancel</button>
+    <button type="button" class="btn primary" data-answer="generate">Generate</button>
+  </div>
+</dialog>
+{% endif %}
+<p id="working" class="flash flash-warn" hidden>Generating... this can take a while (up to 3 tries). Please wait.</p>
+{% endmacro %}

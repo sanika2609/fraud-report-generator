@@ -1,0 +1,21 @@
+{
+  "alert_id": "A-1003",
+  "case_kind": "normal",
+  "what_this_tests": "A standard account-takeover case with one earlier alert. Everything should pass.",
+  "customer_id": "CUS-0003",
+  "customer_name": "Rohan Mehta",
+  "account_number": "999900314520",
+  "suspicious_txn_count": 3,
+  "suspicious_txn_ids": ["TXN-0305", "TXN-0306", "TXN-0307"],
+  "suspicious_totals": [
+    {"currency": "INR", "direction": "debit", "amount": 240000.00}
+  ],
+  "first_suspicious_txn_time": "2026-11-27T02:41:00",
+  "last_suspicious_txn_time": "2026-11-27T03:12:00",
+  "first_event_time": "2026-11-15T10:00:00",
+  "last_event_time": "2026-11-27T03:12:00",
+  "device_ids": ["DEV-0301", "DEV-0302"],
+  "earlier_alert_ids": ["A-0901"],
+  "forbidden_ids": ["A-1008", "CUS-0008", "KYC-0008", "TXN-0804", "TXN-0805", "LOG-0802", "LOG-0803", "LOG-0804"],
+  "notes": ["Look-alike of A-1008. A report for A-1003 must not use any A-1008 data (see forbidden_ids)."]
+}

@@ -1,0 +1,58 @@
+{
+  "row": {
+    "run": "b4_E-4.3_A-1004",
+    "case": "A-1004",
+    "report_id": "RPT-0015",
+    "status": "error",
+    "attempts": 1,
+    "first_draft_failed_checks": "-",
+    "final_failed_checks": "-",
+    "seconds": 64.0,
+    "matched_expected": false,
+    "fields": {
+      "flagged_count": "no final report",
+      "totals": "no final report",
+      "customer_name": "no final report",
+      "account_number": "no final report",
+      "device_ids": "no final report",
+      "first_suspicious_time": "no final report",
+      "last_suspicious_time": "no final report",
+      "no_forbidden_ids": "no final report"
+    },
+    "info": {},
+    "error": "Rate limit reached (too many requests or free quota used up). Wait a minute and try again. (Tried 3 times.)"
+  },
+  "result": {
+    "status": "error",
+    "report_id": "RPT-0015",
+    "alert_id": "A-1004",
+    "attempts": [
+      {
+        "attempt_no": 1,
+        "result": "model_error",
+        "errors": [
+          {
+            "check": "model",
+            "claim_id": null,
+            "message": "Rate limit reached (too many requests or free quota used up). Wait a minute and try again. (Tried 3 times.)"
+          }
+        ],
+        "failed_checks": [],
+        "checks_passed": null,
+        "checks_failed": null,
+        "duration_seconds": 60.891,
+        "prompt_version": "v3"
+      }
+    ],
+    "final_report": null,
+    "errors": [
+      {
+        "check": "model",
+        "claim_id": null,
+        "message": "Rate limit reached (too many requests or free quota used up). Wait a minute and try again. (Tried 3 times.)"
+      }
+    ],
+    "failed_checks": [],
+    "run_dir": "C:\\Users\\banty\\OneDrive\\Desktop\\fraud-report-generator\\runs\\A-1004\\20261202-105011"
+  }
+}

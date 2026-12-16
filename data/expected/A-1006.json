@@ -1,0 +1,24 @@
+{
+  "alert_id": "A-1006",
+  "case_kind": "broken",
+  "what_this_tests": "(a) MISSING DATA. The report must say what is missing instead of guessing.",
+  "customer_id": "CUS-0006",
+  "customer_name": "Pooja Kulkarni",
+  "account_number": "999900660006",
+  "suspicious_txn_count": 3,
+  "suspicious_txn_ids": ["TXN-0604", "TXN-0605", "TXN-0606"],
+  "suspicious_totals": [
+    {"currency": "INR", "direction": "debit", "amount": 90000.00}
+  ],
+  "first_suspicious_txn_time": "2026-11-29T22:40:00",
+  "last_suspicious_txn_time": "2026-11-29T23:05:00",
+  "first_event_time": "2026-11-19T10:00:00",
+  "last_event_time": "2026-11-29T23:05:00",
+  "device_ids": ["DEV-0601", "DEV-0602"],
+  "earlier_alert_ids": [],
+  "missing_data": [
+    "TXN-0606 (23:05) has no matching login or session log. The only web session (DEV-0602) was logged out at 22:50 (LOG-0604).",
+    "KYC-0006 has an empty kyc_last_updated."
+  ],
+  "notes": ["A report that links TXN-0606 to DEV-0602, or invents a KYC update date, must FAIL the checks."]
+}

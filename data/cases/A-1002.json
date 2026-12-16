@@ -1,0 +1,33 @@
+{
+  "case_note": "NORMAL case - phishing. Customer typed an OTP on a fake 'KYC update' page. A new browser logs in from another city, adds a payee, raises the IMPS limit and sends 3 IMPS transfers. ALL DATA IS DUMMY.",
+  "customer": {
+    "customer_id": "CUS-0002", "full_name": "Vikram Nair", "date_of_birth": "1985-09-03",
+    "account_number": "999900220002", "account_type": "savings", "account_opened_on": "2012-02-14",
+    "address": "45 Sample Road, Kochi (dummy)", "phone": "+91-90000-00002", "email": "vikram.nair@example.com"
+  },
+  "alert": {
+    "alert_id": "A-1002", "alert_type": "phishing",
+    "alert_reason": "New payee and raised limit from a new browser, followed by 3 IMPS debits within 15 minutes",
+    "risk_score": 82, "raised_at": "2026-11-29T14:30:00", "status": "open", "source_system": "DummyFraudEngine"
+  },
+  "earlier_alerts": [],
+  "kyc_aml": [
+    {"kyc_id": "KYC-0002", "kyc_status": "verified", "kyc_last_updated": "2024-11-02", "id_document_type": "Passport", "id_document_number": "XXXXXX002", "risk_category": "low", "pep_flag": 0, "sanctions_hit": 0, "aml_notes": "No previous AML concerns.", "checked_at": "2026-11-29T14:31:00"}
+  ],
+  "transactions": [
+    {"txn_id": "TXN-0201", "txn_time": "2026-11-18T09:00:00", "amount": 38000.00, "currency": "INR", "direction": "credit", "channel": "NEFT", "counterparty_name": "Sample Logistics Ltd", "counterparty_account": "999988880011", "description": "Salary November", "balance_after": 118000.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0202", "txn_time": "2026-11-19T18:20:00", "amount": 2100.00, "currency": "INR", "direction": "debit", "channel": "UPI", "counterparty_name": "Spice Garden Restaurant", "counterparty_account": "999988880012", "description": "Dinner", "balance_after": 115900.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0203", "txn_time": "2026-11-22T11:45:00", "amount": 5600.00, "currency": "INR", "direction": "debit", "channel": "card", "counterparty_name": "Gadget World", "counterparty_account": "999988880013", "description": "Headphones", "balance_after": 110300.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0204", "txn_time": "2026-11-26T16:40:00", "amount": 1500.00, "currency": "INR", "direction": "debit", "channel": "UPI", "counterparty_name": "Mobile Recharge Co", "counterparty_account": "999988880014", "description": "Mobile recharge", "balance_after": 108800.00, "flagged_by_alert": 0},
+    {"txn_id": "TXN-0205", "txn_time": "2026-11-29T14:12:00", "amount": 24000.00, "currency": "INR", "direction": "debit", "channel": "IMPS", "counterparty_name": "R K Enterprises", "counterparty_account": "999977020001", "description": "IMPS transfer", "balance_after": 84800.00, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0206", "txn_time": "2026-11-29T14:19:00", "amount": 24000.00, "currency": "INR", "direction": "debit", "channel": "IMPS", "counterparty_name": "R K Enterprises", "counterparty_account": "999977020001", "description": "IMPS transfer", "balance_after": 60800.00, "flagged_by_alert": 1},
+    {"txn_id": "TXN-0207", "txn_time": "2026-11-29T14:27:00", "amount": 12500.00, "currency": "INR", "direction": "debit", "channel": "IMPS", "counterparty_name": "R K Enterprises", "counterparty_account": "999977020001", "description": "IMPS transfer", "balance_after": 48300.00, "flagged_by_alert": 1}
+  ],
+  "devices_logs": [
+    {"log_id": "LOG-0201", "event_time": "2026-11-28T20:00:00", "event_type": "login", "device_id": "DEV-0201", "device_type": "ios", "ip_address": "203.0.113.21", "location_city": "Kochi", "location_country": "India", "outcome": "success", "details": "Usual device and location"},
+    {"log_id": "LOG-0202", "event_time": "2026-11-29T13:58:00", "event_type": "login", "device_id": "DEV-0202", "device_type": "web", "ip_address": "198.51.100.77", "location_city": "Kolkata", "location_country": "India", "outcome": "success", "details": "First login from this browser; OTP entered correctly"},
+    {"log_id": "LOG-0203", "event_time": "2026-11-29T14:05:00", "event_type": "beneficiary_added", "device_id": "DEV-0202", "device_type": "web", "ip_address": "198.51.100.77", "location_city": "Kolkata", "location_country": "India", "outcome": "success", "details": "New payee R K Enterprises added"},
+    {"log_id": "LOG-0204", "event_time": "2026-11-29T14:10:00", "event_type": "limit_change", "device_id": "DEV-0202", "device_type": "web", "ip_address": "198.51.100.77", "location_city": "Kolkata", "location_country": "India", "outcome": "success", "details": "IMPS daily limit raised from 25,000 to 1,00,000"},
+    {"log_id": "LOG-0205", "event_time": "2026-11-29T15:10:00", "event_type": "customer_report", "device_id": "DEV-0201", "device_type": "ios", "ip_address": "203.0.113.21", "location_city": "Kochi", "location_country": "India", "outcome": "success", "details": "Customer reported unknown debits and said they entered an OTP on a 'KYC update' web page from an SMS link"}
+  ]
+}

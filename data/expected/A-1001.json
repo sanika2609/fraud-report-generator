@@ -1,0 +1,20 @@
+{
+  "alert_id": "A-1001",
+  "case_kind": "normal",
+  "what_this_tests": "A standard stolen-phone case. Everything should pass.",
+  "customer_id": "CUS-0001",
+  "customer_name": "Asha Verma",
+  "account_number": "999900110001",
+  "suspicious_txn_count": 4,
+  "suspicious_txn_ids": ["TXN-0105", "TXN-0106", "TXN-0107", "TXN-0108"],
+  "suspicious_totals": [
+    {"currency": "INR", "direction": "debit", "amount": 49499.00}
+  ],
+  "first_suspicious_txn_time": "2026-11-28T09:25:00",
+  "last_suspicious_txn_time": "2026-11-28T09:44:00",
+  "first_event_time": "2026-11-20T10:15:00",
+  "last_event_time": "2026-11-28T10:30:00",
+  "device_ids": ["DEV-0101", "DEV-0102"],
+  "earlier_alert_ids": [],
+  "notes": []
+}

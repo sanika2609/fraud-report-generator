@@ -1,0 +1,11 @@
+﻿A-1001 matched  {'first_event_time': 'not stated', 'last_event_time': 'stated', 'claims': 30}
+A-1002 matched  {'first_event_time': 'not stated', 'last_event_time': 'stated', 'claims': 26}
+A-1003 matched  {'first_event_time': 'not stated', 'last_event_time': 'stated', 'claims': 29}
+A-1004 matched  {'first_event_time': 'not stated', 'last_event_time': 'stated', 'claims': 29}
+A-1005 matched  {'first_event_time': 'not stated', 'last_event_time': 'not stated', 'claims': 32}
+A-1006 matched  {'first_event_time': 'not stated', 'last_event_time': 'stated', 'claims': 25}
+A-1007 matched  {'first_event_time': 'not stated', 'last_event_time': 'not stated', 'claims': 31}
+A-1008 matched  {'first_event_time': 'not stated', 'last_event_time': 'not stated', 'claims': 23}
+A-1007 tampered total -> WRONG: INR debit: ok; INR credit: WRONG [46200.0, 45000.0] expected 45000.0; USD debit: ok
+A-1008 look-alike name -> WRONG: found ['Rohan Mehta']
+no final report -> False

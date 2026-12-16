@@ -1,0 +1,477 @@
+{
+  "row": {
+    "run": "b4_E-2.2_A-1002",
+    "case": "A-1002",
+    "report_id": "RPT-0007",
+    "status": "passed",
+    "attempts": 1,
+    "first_draft_failed_checks": "-",
+    "final_failed_checks": "-",
+    "seconds": 56.8,
+    "matched_expected": true,
+    "fields": {
+      "flagged_count": "ok",
+      "totals": "ok",
+      "customer_name": "ok",
+      "account_number": "ok",
+      "device_ids": "ok",
+      "first_suspicious_time": "ok",
+      "last_suspicious_time": "ok",
+      "no_forbidden_ids": "ok"
+    },
+    "info": {
+      "first_event_time": "not stated",
+      "last_event_time": "stated",
+      "claims": 23
+    },
+    "error": ""
+  },
+  "result": {
+    "status": "passed",
+    "report_id": "RPT-0007",
+    "alert_id": "A-1002",
+    "attempts": [
+      {
+        "attempt_no": 1,
+        "result": "passed",
+        "errors": [],
+        "failed_checks": [],
+        "checks_passed": 11,
+        "checks_failed": 0,
+        "duration_seconds": 56.0,
+        "prompt_version": "v3",
+        "tamper_note": null
+      }
+    ],
+    "final_report": {
+      "alert_id": "A-1002",
+      "report_type": "full",
+      "template_version": "v1",
+      "sections": [
+        {
+          "section_id": "case_summary",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "text": "Alert A-1002 of type phishing was raised on 2026-11-29T14:30:00 for customer Vikram Nair (ID: CUS-0002), account number 999900220002, with reason New payee and raised limit from a new browser, followed by 3 IMPS debits within 15 minutes.",
+              "type": "identity",
+              "value": {
+                "field": "alert_id",
+                "value": "A-1002"
+              },
+              "source_ids": [
+                "A-1002",
+                "CUS-0002"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "text": "The alert flagged 3 debit transactions occurring between 2026-11-29T14:12:00 and 2026-11-29T14:27:00.",
+              "type": "count",
+              "value": 3,
+              "source_ids": [
+                "TXN-0205",
+                "TXN-0206",
+                "TXN-0207"
+              ],
+              "scope": {
+                "table": "transactions",
+                "flagged_by_alert": 1,
+                "direction": "debit",
+                "currency": "INR",
+                "from": "2026-11-29T14:12:00",
+                "to": "2026-11-29T14:27:00"
+              }
+            },
+            {
+              "claim_id": "C3",
+              "text": "The total amount of flagged debit transactions is 60500.00 INR.",
+              "type": "amount",
+              "value": {
+                "amount": 60500.0,
+                "currency": "INR"
+              },
+              "source_ids": [
+                "TXN-0205",
+                "TXN-0206",
+                "TXN-0207"
+              ],
+              "scope": {
+                "table": "transactions",
+                "flagged_by_alert": 1,
+                "direction": "debit",
+                "currency": "INR",
+                "from": "2026-11-29T14:12:00",
+                "to": "2026-11-29T14:27:00"
+              }
+            }
+          ]
+        },
+        {
+          "section_id": "customer_profile_kyc",
+          "claims": [
+            {
+              "claim_id": "C4",
+              "text": "Customer Vikram Nair has date of birth 1985-09-03 and holds a savings account 999900220002 opened on 2012-02-14.",
+              "type": "identity",
+              "value": {
+                "field": "full_name",
+                "value": "Vikram Nair"
+              },
+              "source_ids": [
+                "CUS-0002"
+              ]
+            },
+            {
+              "claim_id": "C5",
+              "text": "The customer's KYC status is verified, last updated on 2024-11-02, using ID document type Passport with masked number XXXXXX002 and risk category low.",
+              "type": "identity",
+              "value": {
+                "field": "kyc_status",
+                "value": "verified"
+              },
+              "source_ids": [
+                "KYC-0002"
+              ]
+            }
+          ]
+        },
+        {
+          "section_id": "transaction_timeline",
+          "claims": [
+            {
+              "claim_id": "C6",
+              "text": "On 2026-11-29T13:58:00, a successful login was recorded from web device DEV-0202 in Kolkata.",
+              "type": "event",
+              "value": {
+                "event_type": "login",
+                "time": "2026-11-29T13:58:00"
+              },
+              "source_ids": [
+                "LOG-0202"
+              ],
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C7",
+              "text": "On 2026-11-29T14:05:00, new payee R K Enterprises was added from device DEV-0202.",
+              "type": "event",
+              "value": {
+                "event_type": "beneficiary_added",
+                "time": "2026-11-29T14:05:00"
+              },
+              "source_ids": [
+                "LOG-0203"
+              ],
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C8",
+              "text": "On 2026-11-29T14:10:00, the IMPS daily limit was raised from 25,000 to 1,00,000 from device DEV-0202.",
+              "type": "event",
+              "value": {
+                "event_type": "limit_change",
+                "time": "2026-11-29T14:10:00"
+              },
+              "source_ids": [
+                "LOG-0204"
+              ],
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C9",
+              "text": "On 2026-11-29T14:12:00, an IMPS debit of 24000.00 INR was transferred to R K Enterprises.",
+              "type": "amount",
+              "value": {
+                "amount": 24000.0,
+                "currency": "INR"
+              },
+              "source_ids": [
+                "TXN-0205"
+              ],
+              "scope": {
+                "table": "transactions",
+                "flagged_by_alert": 1,
+                "direction": "debit",
+                "currency": "INR",
+                "channel": "IMPS",
+                "from": "2026-11-29T14:12:00",
+                "to": "2026-11-29T14:12:00"
+              },
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C10",
+              "text": "On 2026-11-29T14:19:00, an IMPS debit of 24000.00 INR was transferred to R K Enterprises.",
+              "type": "amount",
+              "value": {
+                "amount": 24000.0,
+                "currency": "INR"
+              },
+              "source_ids": [
+                "TXN-0206"
+              ],
+              "scope": {
+                "table": "transactions",
+                "flagged_by_alert": 1,
+                "direction": "debit",
+                "currency": "INR",
+                "channel": "IMPS",
+                "from": "2026-11-29T14:19:00",
+                "to": "2026-11-29T14:19:00"
+              },
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C11",
+              "text": "On 2026-11-29T14:27:00, an IMPS debit of 12500.00 INR was transferred to R K Enterprises.",
+              "type": "amount",
+              "value": {
+                "amount": 12500.0,
+                "currency": "INR"
+              },
+              "source_ids": [
+                "TXN-0207"
+              ],
+              "scope": {
+                "table": "transactions",
+                "flagged_by_alert": 1,
+                "direction": "debit",
+                "currency": "INR",
+                "channel": "IMPS",
+                "from": "2026-11-29T14:27:00",
+                "to": "2026-11-29T14:27:00"
+              },
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C12",
+              "text": "On 2026-11-29T15:10:00, a customer report event was logged where the customer reported unknown debits after entering an OTP on a 'KYC update' web page from an SMS link.",
+              "type": "event",
+              "value": {
+                "event_type": "customer_report",
+                "time": "2026-11-29T15:10:00"
+              },
+              "source_ids": [
+                "LOG-0205"
+              ],
+              "guidance_ids": [
+                "GL-02"
+              ]
+            },
+            {
+              "claim_id": "C13",
+              "text": "Total flagged debits in the timeline amount to 60500.00 INR across 3 transactions.",
+              "type": "amount",
+              "value": {
+                "amount": 60500.0,
+                "currency": "INR"
+              },
+              "source_ids": [
+                "TXN-0205",
+                "TXN-0206",
+                "TXN-0207"
+              ],
+              "scope": {
+                "table": "transactions",
+                "flagged_by_alert": 1,
+                "direction": "debit",
+                "currency": "INR",
+                "from": "2026-11-29T14:12:00",
+                "to": "2026-11-29T14:27:00"
+              }
+            }
+          ]
+        },
+        {
+          "section_id": "device_ip_location",
+          "claims": [
+            {
+              "claim_id": "C14",
+              "text": "Device DEV-0201 of type ios logged in from IP address 203.0.113.21 in Kochi, India.",
+              "type": "identity",
+              "value": {
+                "field": "device_id",
+                "value": "DEV-0201"
+              },
+              "source_ids": [
+                "LOG-0201"
+              ]
+            },
+            {
+              "claim_id": "C15",
+              "text": "A new browser device DEV-0202 of type web logged in from IP address 198.51.100.77 in Kolkata, India.",
+              "type": "identity",
+              "value": {
+                "field": "device_id",
+                "value": "DEV-0202"
+              },
+              "source_ids": [
+                "LOG-0202"
+              ]
+            },
+            {
+              "claim_id": "C16",
+              "text": "Flagged debits TXN-0205, TXN-0206, and TXN-0207 are matched to access log LOG-0202.",
+              "type": "identity",
+              "value": {
+                "field": "matching_log_id",
+                "value": "LOG-0202"
+              },
+              "source_ids": [
+                "TXN-0205",
+                "TXN-0206",
+                "TXN-0207",
+                "LOG-0202"
+              ]
+            },
+            {
+              "claim_id": "C17",
+              "text": "There were 0 failed login or OTP events recorded in the device logs between 2026-11-28T20:00:00 and 2026-11-29T15:10:00.",
+              "type": "count",
+              "value": 0,
+              "source_ids": [],
+              "scope": {
+                "table": "devices_logs",
+                "outcome": "fail",
+                "from": "2026-11-28T20:00:00",
+                "to": "2026-11-29T15:10:00"
+              }
+            }
+          ]
+        },
+        {
+          "section_id": "aml_flags_earlier_alerts",
+          "claims": [
+            {
+              "claim_id": "C18",
+              "text": "Customer CUS-0002 has PEP flag 0, sanctions hit 0, AML risk category low, and AML notes 'No previous AML concerns.'",
+              "type": "identity",
+              "value": {
+                "field": "pep_flag",
+                "value": "0"
+              },
+              "source_ids": [
+                "KYC-0002"
+              ]
+            },
+            {
+              "claim_id": "C19",
+              "text": "There are 0 earlier alerts for customer CUS-0002 prior to 2026-11-29T14:30:00.",
+              "type": "count",
+              "value": 0,
+              "source_ids": [],
+              "scope": {
+                "table": "alerts",
+                "customer_id": "CUS-0002",
+                "before": "2026-11-29T14:30:00"
+              }
+            }
+          ]
+        },
+        {
+          "section_id": "findings_risk_rating",
+          "claims": [
+            {
+              "claim_id": "C20",
+              "text": "A new web browser device DEV-0202 logged in from Kolkata at 2026-11-29T13:58:00 using a valid OTP.",
+              "type": "event",
+              "value": {
+                "event_type": "login",
+                "time": "2026-11-29T13:58:00"
+              },
+              "source_ids": [
+                "LOG-0202"
+              ],
+              "guidance_ids": [
+                "GL-03"
+              ]
+            },
+            {
+              "claim_id": "C21",
+              "text": "New beneficiary R K Enterprises was added at 2026-11-29T14:05:00 and the IMPS daily limit was raised to 1,00,000 at 2026-11-29T14:10:00 from DEV-0202.",
+              "type": "event",
+              "value": {
+                "event_type": "limit_change",
+                "time": "2026-11-29T14:10:00"
+              },
+              "source_ids": [
+                "LOG-0203",
+                "LOG-0204"
+              ],
+              "guidance_ids": [
+                "GL-03"
+              ]
+            },
+            {
+              "claim_id": "C22",
+              "text": "Three IMPS debit transfers totaling 60500.00 INR were executed to R K Enterprises between 2026-11-29T14:12:00 and 2026-11-29T14:27:00.",
+              "type": "amount",
+              "value": {
+                "amount": 60500.0,
+                "currency": "INR"
+              },
+              "source_ids": [
+                "TXN-0205",
+                "TXN-0206",
+                "TXN-0207"
+              ],
+              "scope": {
+                "table": "transactions",
+                "flagged_by_alert": 1,
+                "direction": "debit",
+                "currency": "INR",
+                "from": "2026-11-29T14:12:00",
+                "to": "2026-11-29T14:27:00"
+              },
+              "guidance_ids": [
+                "GL-03"
+              ]
+            },
+            {
+              "claim_id": "C23",
+              "text": "At 2026-11-29T15:10:00, the customer reported unknown debits and stated that they had entered an OTP on a 'KYC update' web page accessed via an SMS link.",
+              "type": "event",
+              "value": {
+                "event_type": "customer_report",
+                "time": "2026-11-29T15:10:00"
+              },
+              "source_ids": [
+                "LOG-0205"
+              ],
+              "guidance_ids": [
+                "GL-03"
+              ]
+            }
+          ]
+        }
+      ],
+      "suggestions": {
+        "risk_rating": "high",
+        "recommended_action": "Restrict or freeze the account, pending review",
+        "reason": "Login from a new browser in Kolkata was followed by adding a new payee, raising the daily limit, and executing three IMPS debits totaling 60500.00 INR, after which the customer reported entering an OTP on a phishing link.",
+        "based_on_claim_ids": [
+          "C20",
+          "C21",
+          "C22",
+          "C23"
+        ]
+      }
+    },
+    "errors": [],
+    "failed_checks": [],
+    "run_dir": "C:\\Users\\banty\\OneDrive\\Desktop\\fraud-report-generator\\runs\\A-1002\\20261202-102514"
+  }
+}

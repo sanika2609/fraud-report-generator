@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% from "_generate.html" import generate_form, generate_extras with context %}
+{% block title %}Alerts{% endblock %}
+{% block content %}
+<h1>Alerts</h1>
+<p class="hint">Alerts raised by the bank's fraud system. This app does not detect fraud; it drafts the
+investigation report. Every report stays a DRAFT until an analyst approves it. Click an alert ID to see its case.</p>
+
+{# Step 8A: search and filters. They are sent in the address bar (?q=...&status=...&type=...). #}
+<form method="get" action="{{ url_for('alerts') }}" class="filters">
+  <label>Search <input type="search" name="q" id="filter-q" value="{{ q }}" placeholder="Alert ID or customer name"></label>
+  <label>Alert status
+    <select name="status" id="filter-status"><option value="">All</option>
+      {% for s in statuses %}<option value="{{ s }}" {{ 'selected' if s == status }}>{{ s }}</option>{% endfor %}
+    </select></label>
+  <label>Fraud type
+    <select name="type" id="filter-type"><option value="">All</option>
+      {% for t in types %}<option value="{{ t }}" {{ 'selected' if t == fraud_type }}>{{ t }}</option>{% endfor %}
+    </select></label>
+  <button type="submit" class="btn">Apply</button>
+  {% if q or status or fraud_type %}<a href="{{ url_for('alerts') }}">Clear</a>{% endif %}
+</form>
+<p class="hint">Showing {{ alerts | length }} of {{ total }} alerts.</p>
+
+<table class="grid">
+  <thead>
+    <tr><th>Alert</th><th>Customer</th><th>Type</th><th>Raised</th><th>Alert status</th>
+        <th>Reports (newest first)</th><th></th></tr>
+  </thead>
+  <tbody>
+  {% for a in alerts %}
+    <tr>
+      <td><a href="{{ url_for('case_page', alert_id=a.alert_id) }}">{{ a.alert_id }}</a></td>
+      <td>{{ a.full_name }} <small>{{ a.customer_id }}</small></td>
+      <td>{{ a.alert_type }}</td>
+      <td>{{ a.raised_at }}</td>
+      <td>{{ a.status }}</td>
+      <td>
+        {# Fix F-19: working reports first (newest first); tries that failed to generate are folded away. #}
+        {% set good = a.reports | rejectattr('status', 'equalto', 'error') | list %}
+        {% set failed_tries = a.reports | selectattr('status', 'equalto', 'error') | list %}
+        {% for r in good %}
+          <div class="report-link"><a href="{{ url_for('review', report_id=r.report_id) }}">{{ r.report_id }}</a>
+          <span class="badge badge-{{ r.status }}">{{ r.status }}</span>
+          {% if r.reason %}<div class="report-reason">{{ r.reason }}</div>{% endif %}</div>
+        {% else %}<span class="muted">none</span>{% endfor %}
+        {% if failed_tries %}
+          {% set n = failed_tries | length %}
+          <details class="failed-tries"><summary>{{ n }} failed {{ 'try' if n == 1 else 'tries' }}</summary>
+            {% for r in failed_tries %}
+              <div class="report-link"><a href="{{ url_for('review', report_id=r.report_id) }}">{{ r.report_id }}</a>
+              <span class="badge badge-{{ r.status }}">{{ r.status }}</span>
+              {% if r.reason %}<div class="report-reason">{{ r.reason }}</div>{% endif %}</div>
+            {% endfor %}
+          </details>
+        {% endif %}
+      </td>
+      <td>{% if current_user.role == 'analyst' %}
+            {# Step 8B: Generate only for open alerts (the server refuses the rest too). #}
+            {% if a.status in GENERATE_ALERT_STATUSES %}{{ generate_form(a.alert_id, a.has_draft) }}
+            {% else %}<span class="muted">No new reports ({{ a.status }})</span>{% endif %}
+          {% endif %}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7" class="muted">No alerts match. <a href="{{ url_for('alerts') }}">Show all alerts</a></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{{ generate_extras(any_draft and current_user.role == 'analyst') }}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='generate.js') }}"></script>{% endblock %}

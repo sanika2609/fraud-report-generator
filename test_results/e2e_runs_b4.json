@@ -1,0 +1,252 @@
+[
+  {
+    "run": "b4_E-2.1_A-1002",
+    "case": "A-1002",
+    "report_id": "RPT-0006",
+    "status": "passed",
+    "attempts": 2,
+    "first_draft_failed_checks": "numbers_match",
+    "final_failed_checks": "-",
+    "seconds": 99.6,
+    "matched_expected": true,
+    "fields": {
+      "flagged_count": "ok",
+      "totals": "ok",
+      "customer_name": "ok",
+      "account_number": "ok",
+      "device_ids": "ok",
+      "first_suspicious_time": "ok",
+      "last_suspicious_time": "ok",
+      "no_forbidden_ids": "ok"
+    },
+    "info": {
+      "first_event_time": "not stated",
+      "last_event_time": "stated",
+      "claims": 22
+    },
+    "error": ""
+  },
+  {
+    "run": "b4_E-2.2_A-1002",
+    "case": "A-1002",
+    "report_id": "RPT-0007",
+    "status": "passed",
+    "attempts": 1,
+    "first_draft_failed_checks": "-",
+    "final_failed_checks": "-",
+    "seconds": 56.8,
+    "matched_expected": true,
+    "fields": {
+      "flagged_count": "ok",
+      "totals": "ok",
+      "customer_name": "ok",
+      "account_number": "ok",
+      "device_ids": "ok",
+      "first_suspicious_time": "ok",
+      "last_suspicious_time": "ok",
+      "no_forbidden_ids": "ok"
+    },
+    "info": {
+      "first_event_time": "not stated",
+      "last_event_time": "stated",
+      "claims": 23
+    },
+    "error": ""
+  },
+  {
+    "run": "b4_E-2.3_A-1002",
+    "case": "A-1002",
+    "report_id": "RPT-0008",
+    "status": "passed",
+    "attempts": 2,
+    "first_draft_failed_checks": "names_ids_match",
+    "final_failed_checks": "-",
+    "seconds": 83.5,
+    "matched_expected": true,
+    "fields": {
+      "flagged_count": "ok",
+      "totals": "ok",
+      "customer_name": "ok",
+      "account_number": "ok",
+      "device_ids": "ok",
+      "first_suspicious_time": "ok",
+      "last_suspicious_time": "ok",
+      "no_forbidden_ids": "ok"
+    },
+    "info": {
+      "first_event_time": "not stated",
+      "last_event_time": "stated",
+      "claims": 27
+    },
+    "error": ""
+  },
+  {
+    "run": "b4_E-3.1_A-1003",
+    "case": "A-1003",
+    "report_id": "RPT-0009",
+    "status": "passed",
+    "attempts": 2,
+    "first_draft_failed_checks": "names_ids_match",
+    "final_failed_checks": "-",
+    "seconds": 121.7,
+    "matched_expected": true,
+    "fields": {
+      "flagged_count": "ok",
+      "totals": "ok",
+      "customer_name": "ok",
+      "account_number": "ok",
+      "device_ids": "ok",
+      "first_suspicious_time": "ok",
+      "last_suspicious_time": "ok",
+      "no_forbidden_ids": "ok"
+    },
+    "info": {
+      "first_event_time": "not stated",
+      "last_event_time": "stated",
+      "claims": 30
+    },
+    "error": ""
+  },
+  {
+    "run": "b4_E-3.2_A-1003",
+    "case": "A-1003",
+    "report_id": "RPT-0010",
+    "status": "passed",
+    "attempts": 2,
+    "first_draft_failed_checks": "dates_times_match, names_ids_match",
+    "final_failed_checks": "-",
+    "seconds": 126.7,
+    "matched_expected": true,
+    "fields": {
+      "flagged_count": "ok",
+      "totals": "ok",
+      "customer_name": "ok",
+      "account_number": "ok",
+      "device_ids": "ok",
+      "first_suspicious_time": "ok",
+      "last_suspicious_time": "ok",
+      "no_forbidden_ids": "ok"
+    },
+    "info": {
+      "first_event_time": "not stated",
+      "last_event_time": "stated",
+      "claims": 29
+    },
+    "error": ""
+  },
+  {
+    "run": "b4_E-3.3_A-1003",
+    "case": "A-1003",
+    "report_id": "RPT-0011",
+    "status": "error",
+    "attempts": 1,
+    "first_draft_failed_checks": "-",
+    "final_failed_checks": "-",
+    "seconds": 183.5,
+    "matched_expected": false,
+    "fields": {
+      "flagged_count": "no final report",
+      "totals": "no final report",
+      "customer_name": "no final report",
+      "account_number": "no final report",
+      "device_ids": "no final report",
+      "first_suspicious_time": "no final report",
+      "last_suspicious_time": "no final report",
+      "no_forbidden_ids": "no final report"
+    },
+    "info": {},
+    "error": "The model did not answer within 180 seconds. Try again, or raise MODEL_TIMEOUT_SECONDS in .env."
+  },
+  {
+    "run": "b4_E-4.1_A-1004",
+    "case": "A-1004",
+    "report_id": "RPT-0012",
+    "status": "error",
+    "attempts": 1,
+    "first_draft_failed_checks": "-",
+    "final_failed_checks": "-",
+    "seconds": 347.9,
+    "matched_expected": false,
+    "fields": {
+      "flagged_count": "no final report",
+      "totals": "no final report",
+      "customer_name": "no final report",
+      "account_number": "no final report",
+      "device_ids": "no final report",
+      "first_suspicious_time": "no final report",
+      "last_suspicious_time": "no final report",
+      "no_forbidden_ids": "no final report"
+    },
+    "info": {},
+    "error": "The model did not answer within 180 seconds. Try again, or raise MODEL_TIMEOUT_SECONDS in .env."
+  },
+  {
+    "run": "b4_E-4.2_A-1004",
+    "case": "A-1004",
+    "report_id": "RPT-0013",
+    "status": "error",
+    "attempts": 1,
+    "first_draft_failed_checks": "-",
+    "final_failed_checks": "-",
+    "seconds": 169.9,
+    "matched_expected": false,
+    "fields": {
+      "flagged_count": "no final report",
+      "totals": "no final report",
+      "customer_name": "no final report",
+      "account_number": "no final report",
+      "device_ids": "no final report",
+      "first_suspicious_time": "no final report",
+      "last_suspicious_time": "no final report",
+      "no_forbidden_ids": "no final report"
+    },
+    "info": {},
+    "error": "Gemini had a server problem (HTTP 503). Try again in a few minutes. (Tried 3 times.)"
+  },
+  {
+    "run": "b4_E-4.2_A-1004_rerun-after-busy",
+    "case": "A-1004",
+    "report_id": "RPT-0014",
+    "status": "error",
+    "attempts": 1,
+    "first_draft_failed_checks": "-",
+    "final_failed_checks": "-",
+    "seconds": 207.5,
+    "matched_expected": false,
+    "fields": {
+      "flagged_count": "no final report",
+      "totals": "no final report",
+      "customer_name": "no final report",
+      "account_number": "no final report",
+      "device_ids": "no final report",
+      "first_suspicious_time": "no final report",
+      "last_suspicious_time": "no final report",
+      "no_forbidden_ids": "no final report"
+    },
+    "info": {},
+    "error": "The model did not answer within 180 seconds. Try again, or raise MODEL_TIMEOUT_SECONDS in .env."
+  },
+  {
+    "run": "b4_E-4.3_A-1004",
+    "case": "A-1004",
+    "report_id": "RPT-0015",
+    "status": "error",
+    "attempts": 1,
+    "first_draft_failed_checks": "-",
+    "final_failed_checks": "-",
+    "seconds": 64.0,
+    "matched_expected": false,
+    "fields": {
+      "flagged_count": "no final report",
+      "totals": "no final report",
+      "customer_name": "no final report",
+      "account_number": "no final report",
+      "device_ids": "no final report",
+      "first_suspicious_time": "no final report",
+      "last_suspicious_time": "no final report",
+      "no_forbidden_ids": "no final report"
+    },
+    "info": {},
+    "error": "Rate limit reached (too many requests or free quota used up). Wait a minute and try again. (Tried 3 times.)"
+  }
+]

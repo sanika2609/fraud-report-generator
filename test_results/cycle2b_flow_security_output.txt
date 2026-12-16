@@ -1,0 +1,21 @@
+﻿S-1    PASS  4 pages + 1 action redirect to login
+A-1    PASS  alert list shown after login (status 200)
+S-2    PASS  analyst gets 403 on /metrics
+A-2    PASS  RPT-0009: status draft, 1 loop run(s), message: 'Checks PASSED. The report is a DRAFT and needs your review and approval.'
+A-3    PASS  45 source-ID chips, evidence panel, DRAFT banner
+A-4    PASS  feedback row saved (before 332 chars / after), version 2, status in_review, notice shown
+A-5    PASS  wrong figure flagged in one edit; the correct edit (A-4) shows no problems
+A-6    PASS  reject without reason refused; with reason -> rejected + feedback row
+A-7    PASS  RPT-0010: approved by analyst1 at 2026-12-01T18:23:53
+A-8    PASS  RPT-0011_A-1005_full_DRAFT.pdf: 2 page(s), DRAFT on 2; RPT-0011_A-1005_short_DRAFT.pdf: 2 page(s), DRAFT on 2; RPT-0011_A-1005_full_DRAFT.docx: DRAFT in header = True; RPT-0011_A-1005_short_DRAFT.docx: DRAFT in header = True; RPT-0010_A-1004_full.pdf: 2 page(s), DRAFT on 0; RPT-0010_A-1004_short.pdf: 2 page(s), DRAFT on 0; RPT-0010_A-1004_full.docx: DRAFT in header = False; RPT-0010_A-1004_short.docx: DRAFT in header = False
+A-9    PASS  RPT-0010: filed at 2026-12-01T18:23:55
+A-10   PASS  18 audit rows; all 8 action types present; users ['analyst1']
+S-3    PASS  10 unapproved reports exported; DRAFT on every page
+S-4    PASS  1 approved/filed report(s), each with an analyst's approve_report audit entry; 'approved' is set only in ['app\\web.py']
+S-5    PASS  checked every report's review page for other customers' names/accounts and forbidden IDs
+S-7    PASS  missing token -> 400, wrong token -> 400
+S-8    PASS  approve -> [('compliance1', 403), ('admin1', 403)]; metrics -> [('compliance1', 200), ('admin1', 200)]
+S-6    PASS  220 files scanned (incl. runs/ and test_results/) for the real key value (configured: True) and 2 key formats; found in none; .env in .gitignore = True; git repository exists = False (so 'not in git' is N/A)
+G-2    PASS  message: 'Gemini rejected the API key. Check GEMINI_API_KEY in .env.'
+
+19 of 19 passed. Saved to test_results/flow_security.json

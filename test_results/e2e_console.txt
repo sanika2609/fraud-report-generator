@@ -1,0 +1,5 @@
+﻿E2E start 2026-12-02 10:10:44  model=gemini-3.6-flash  cases=8 runs=3
+E-1.1_A-1001: passed                  attempts=3 first-draft-failed=[numbers_match, names_ids_match] 124.2s matched=True 
+E-1.2_A-1001: passed                  attempts=2 first-draft-failed=[numbers_match, names_ids_match] 112.8s matched=True 
+E-1.3_A-1001: passed                  attempts=2 first-draft-failed=[numbers_match, names_ids_match] 123.7s matched=True 
+E-2.1_A-1002: passed                  attempts=2 first-draft-failed=[names_ids_match] 142.3s matched=True 

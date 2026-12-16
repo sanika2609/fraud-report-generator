@@ -1,0 +1,3 @@
+﻿E2E start 2026-12-02 10:55:38  model=gemini-3.5-flash  cases=5 runs=3
+b5_E-5.1_A-1005: error                   attempts=1 first-draft-failed=[-] 64.8s matched=False Rate limit reached (too many requests or free quota used up). Wait a minute and try again.
+b5_E-5.1_A-1005_rerun-after-busy: error                   attempts=1 61.7s matched=False Rate limit reached (too many requests or free quota used up). Wait a minute and try again.
